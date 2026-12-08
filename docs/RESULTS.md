@@ -2,6 +2,24 @@
 
 Only numbers from Ryan's real runs go here, each with its date, data fingerprint and commit.
 
+## S9 — Phone files (8 Dec 2026, notebook 09, branch s9-export)
+
+Each version checked against the original PyTorch model on 50 BodyM Test-B pairs (cm, largest of the 14 per
+pair); small cutting-out tools checked by mask overlap (IoU) with the float tool on 6 of Ryan's test photos.
+
+| File | Size | Check | Result |
+| --- | --- | --- | --- |
+| bodym_r4.onnx (float32) | 44.8 MB | worst gap | 0.0 cm |
+| **bodym_r4.fp16.onnx** | 22.4 MB | worst gap | **0.016 cm: handed over** |
+| bodym_r4.int8.onnx (dynamic) | 11.3 MB | median / worst | 1.01 / 3.89 cm: fails |
+| bodym_r4.int8cal.onnx (calibrated on 50 training pairs) | 11.3 MB | median / worst | 12.78 / 22.26 cm: fails |
+| segmenter.onnx (float32) | 44.1 MB | probability gap | 0.0 |
+| **segmenter.fp16.onnx** | 22.1 MB | worst IoU | **0.998: handed over** |
+| segmenter.int8.onnx | 11.3 MB | worst IoU | 0.805: fails |
+
+Handed over: the two fp16 files, model_config.json, MANIFEST.json (about 45 MB, plus ONNX Runtime Web). Each
+fp16 file (about 21.4 MiB) fits Cloudflare's 25 MiB per-file limit; the float32 files would not.
+
 ## D-047 — ANSUR refit with the navel waist (8 Dec 2026, notebook 06, main)
 
 ANSUR's `waistcircumference` (at the navel) now has a formula, so the app's waist comes from ANSUR with the same
