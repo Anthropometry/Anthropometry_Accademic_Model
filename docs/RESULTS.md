@@ -2,6 +2,22 @@
 
 Only numbers from Ryan's real runs go here, each with its date, data fingerprint and commit.
 
+## D-047 — ANSUR refit with the navel waist (8 Dec 2026, notebook 06, main)
+
+ANSUR's `waistcircumference` (at the navel) now has a formula, so the app's waist comes from ANSUR with the same
+definition, ahead of the photo model (routing). Held-out, 5 folds by person (extended formula):
+
+| Sex | MAE | % within ±1.5 cm |
+| --- | --- | --- |
+| women | 3.49 cm | 28.2 |
+| men | 3.40 cm | 27.8 |
+
+Trade-off: the photo model's waist is closer on BodyM (Test-B 2.40 cm) but measures a different line; the
+navel formula matches the app's definition but is less precise. Other formulas unchanged from S5a/S5b. The
+leg check still fails (BodyM leg/height ratio 0.455 vs ANSUR 0.481, tolerance 0.02). Rough-estimate spreads and
+order rates on 202 validation people match S5b exactly. Two Test-B predictions: woman 22 of 24 rows (waist 77.8,
+ANSUR, ±3.49), no retake; man 18 of 18, retake (outline and photo model 15.6 cm apart on hip).
+
 ## S5b — Last four measurements (25 Nov 2026, commit 3aeda47, branch s5b-geometry-rough)
 
 **ANSUR columns that might match** (`anthro ansur-columns`): no under-bust, knee or high-hip girth exists in

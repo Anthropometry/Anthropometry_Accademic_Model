@@ -19,6 +19,7 @@
     anthro predict-photos --front F.jpg --side S.jpg --height H --sex female --ckpt C --tool rembg   (S7a)
     anthro compare-segmenters --pairs pairs.csv --ckpt C --out compare.json                         (S7a)
     anthro prepare-serving --ckpt runs/r4/best.pt --data bodym --out-dir DRIVE/serving             (S7c)
+    anthro export-onnx --ckpt DRIVE/serving/model.pt --data bodym --out-dir DRIVE/device           (S9)
 
 Why a CLI rather than logic in notebooks: notebooks are hard to review in a pull request and
 easy to run out of order. Notebooks here only call these commands, so what the supervisor
@@ -381,6 +382,23 @@ def _prepare_serving(a) -> None:
     print(f"\nserver folder ready: {a.out_dir} (keep it private: never in GitHub)")
 
 
+def _export_onnx(a) -> None:
+    from . import export_onnx
+    formulas = json.loads(Path(a.formulas).read_text()) if a.formulas else None
+    try:
+        summary = export_onnx.export_all(a.ckpt, a.out_dir, data_root=a.data, ansur=formulas,
+                                         n_check=a.check_pairs, quantize=not a.no_int8)
+    except ValueError as e:
+        raise SystemExit(f"refused: {e}") from e
+    print(json.dumps(summary, indent=2))
+    ok = summary["fp32_passes"]
+    print("\nfp32 matches PyTorch" if ok else "\nfp32 does NOT match PyTorch: do not hand over")
+    if "int8_passes" in summary:
+        print("int8 within the S9 limits: hand over the .int8.onnx files" if summary["int8_passes"]
+              else "int8 outside the S9 limits: hand over the float .onnx files")
+    print(f"phone files ready: {a.out_dir} (keep private: never in GitHub; licence in MANIFEST.json)")
+
+
 def _read_export(a) -> None:
     from . import export_loader
     try:
@@ -539,6 +557,15 @@ def main(argv: list[str] | None = None) -> None:
     ps.add_argument("--data", required=True, help="BodyM (typical weight, side direction)")
     ps.add_argument("--out-dir", required=True)
     ps.set_defaults(fn=_prepare_serving)
+
+    ex = sub.add_parser("export-onnx", help="S9: ONNX files + config + manifest for the phone")
+    ex.add_argument("--ckpt", required=True, help="serving/model.pt (prepare-serving) or runs/r4/best.pt")
+    ex.add_argument("--data", default=None, help="BodyM: checks the export on real Test-B pairs")
+    ex.add_argument("--out-dir", required=True)
+    ex.add_argument("--formulas", default=None, help="ansur_formulas.json (default: the packaged one)")
+    ex.add_argument("--check-pairs", type=int, default=50)
+    ex.add_argument("--no-int8", action="store_true")
+    ex.set_defaults(fn=_export_onnx)
 
     rx = sub.add_parser("read-export", help="S7-0: check and summarise an AnthropometryDC export folder")
     rx.add_argument("--folder", required=True)

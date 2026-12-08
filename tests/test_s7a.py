@@ -228,9 +228,9 @@ def _pairs(run, tmp_path, tape=True):
     for p in ("A", "B", "C"):
         for _ in range(2):
             rows.append({"person": p, "front": front, "side": side, "height_cm": 165, "sex": "female",
-                         "weight_kg": 60, "age_range": "25-34", **({"waist_girth": 75.0} if tape else {})})
+                         "weight_kg": 60, "age_range": "25-34", **({"thigh_girth": 55.0} if tape else {})})
     rows.append({"person": "D", "front": bad, "side": side, "height_cm": 170, "sex": "male", "weight_kg": 70,
-                 "age_range": "25-34", **({"waist_girth": 85.0} if tape else {})})
+                 "age_range": "25-34", **({"thigh_girth": 58.0} if tape else {})})
     p = tmp_path / "pairs.csv"
     pd.DataFrame(rows).to_csv(p, index=False)
     return p
@@ -241,8 +241,9 @@ def test_comparison_scores_refusals_heights_stability_and_tape(run, tmp_path):
     result, docs = segment_compare.run_tool(pairs, FakeSeg(), run["ckpt"], None)
     s = segment_compare.scores(result, pairs)
     assert s["pairs"] == 7 and s["refused"] == 1 and "no person" in s["refusal_reasons"][0]
-    assert s["stability_people"] == 3 and s["stability_spread_cm"]["waist_girth"] == 0.0
-    assert s["tape_errors"]["waist_girth"]["people"] == 3 and s["tape_people"] == 3
+    # thigh: a photo-model value; the fake 1-epoch model's ANSUR waist can fall outside the adult range
+    assert s["stability_people"] == 3 and s["stability_spread_cm"]["thigh_girth"] == 0.0
+    assert s["tape_errors"]["thigh_girth"]["people"] == 3 and s["tape_people"] == 3
     assert 0 <= s["height_flag_pct"] <= 100 and len(docs) == 6
 
 
