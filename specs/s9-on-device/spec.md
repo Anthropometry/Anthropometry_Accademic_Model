@@ -1,7 +1,6 @@
 # S9: the model on the phone, inside Stitch Connect (offline)
 
-**Status:** draft. Direction approved by Ryan, 8 Dec 2026 ("I approve S9"; D-050, D-055). This spec itself
-needs Ryan's "approved" before building.
+**Status:** approved by Ryan, 8 Dec 2026 ("i approve the S9 spec"; D-050, D-055, D-056).
 **Branch:** `s9-on-device`
 
 ## Goal (one sentence)
