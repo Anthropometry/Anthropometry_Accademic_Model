@@ -1,0 +1,11 @@
+{
+  "name": "anthro-device",
+  "version": "0.1.0",
+  "description": "S9: body measurements from two photos, on the phone (ONNX Runtime Web). Model files are not included.",
+  "type": "module",
+  "main": "src/index.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "peerDependencies": { "onnxruntime-web": ">=1.17" }
+}

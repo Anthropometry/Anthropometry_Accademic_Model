@@ -1,0 +1,133 @@
+[
+ {
+  "name": "front_ok",
+  "h": 1400,
+  "w": 1000,
+  "view": "front",
+  "bodym_side": null,
+  "tilt": null,
+  "prob": "front_ok.f32.gz",
+  "error": null,
+  "mask_sha256": "da079a6183edcec0ff41d14a584ecf9b75524301529b202b75bc24b74eeb222a",
+  "facing": null,
+  "mirrored": false,
+  "notes": [],
+  "mask_sum": 180074,
+  "crop_512x256_sha256": "948c9b9c71645a337a719bf8326b26fd917f33fc1abead83fd3d64ad694fea77",
+  "crop_256x128_sha256": "86bbc9ee1e2c4f0e978d60368c5d44f484dce3e3e50d0de7865cd2de374da860"
+ },
+ {
+  "name": "front_hole",
+  "h": 1400,
+  "w": 1000,
+  "view": "front",
+  "bodym_side": null,
+  "tilt": null,
+  "prob": "front_hole.f32.gz",
+  "error": null,
+  "mask_sha256": "896c7f6b9bce352e29a9a221115a0bf8fa0545300b69fb1d233c51d8911661c0",
+  "facing": null,
+  "mirrored": false,
+  "notes": [],
+  "mask_sum": 179858,
+  "crop_512x256_sha256": "d93eab459a34df0aa069294062206694a2562e39425a1ed80bc1bb4bce6a6a51",
+  "crop_256x128_sha256": "fd1dbe54e5cd0803c2a47567e9a25cef3bd1e7e0df144c4eeef90ff7f200fdfd"
+ },
+ {
+  "name": "side_right",
+  "h": 1400,
+  "w": 1000,
+  "view": "side",
+  "bodym_side": "left",
+  "tilt": null,
+  "prob": "side_right.f32.gz",
+  "error": null,
+  "mask_sha256": "e032eb7d0cd7fb8a0ee1349df716462ac5b46a76d5468e9b11d905634798ee30",
+  "facing": "right",
+  "mirrored": true,
+  "notes": [],
+  "mask_sum": 148601,
+  "crop_512x256_sha256": "eb50e04e7fd0f9b07489e223aa3fdd3b9ccb77400f068e10479b222672431234",
+  "crop_256x128_sha256": "779a29bcc6fc1d94f4ae5a03e0c7f6398e913c928ad34ab048f468d5c61992e6"
+ },
+ {
+  "name": "side_left",
+  "h": 1400,
+  "w": 1000,
+  "view": "side",
+  "bodym_side": "left",
+  "tilt": null,
+  "prob": "side_left.f32.gz",
+  "error": null,
+  "mask_sha256": "f91f373e9c9cf0d2ce98aebd646af7b914675278dc8563ba37da1197a56f65db",
+  "facing": "left",
+  "mirrored": false,
+  "notes": [],
+  "mask_sum": 148601,
+  "crop_512x256_sha256": "eb50e04e7fd0f9b07489e223aa3fdd3b9ccb77400f068e10479b222672431234",
+  "crop_256x128_sha256": "779a29bcc6fc1d94f4ae5a03e0c7f6398e913c928ad34ab048f468d5c61992e6"
+ },
+ {
+  "name": "side_arm_forward",
+  "h": 1400,
+  "w": 1000,
+  "view": "side",
+  "bodym_side": "left",
+  "tilt": null,
+  "prob": "side_arm_forward.f32.gz",
+  "error": "side photo: in the side photo the arms are away from the body: let them hang by your sides"
+ },
+ {
+  "name": "two_people",
+  "h": 1400,
+  "w": 1000,
+  "view": "front",
+  "bodym_side": null,
+  "tilt": null,
+  "prob": "two_people.f32.gz",
+  "error": "front photo: more than one person in the photo: only the person being measured should be visible"
+ },
+ {
+  "name": "feet_cut",
+  "h": 1400,
+  "w": 1000,
+  "view": "front",
+  "bodym_side": null,
+  "tilt": null,
+  "prob": "feet_cut.f32.gz",
+  "error": "front photo: the feet touch the bottom of the photo: the whole body, feet included, must show"
+ },
+ {
+  "name": "too_small",
+  "h": 1400,
+  "w": 1000,
+  "view": "front",
+  "bodym_side": null,
+  "tilt": null,
+  "prob": "too_small.f32.gz",
+  "error": "front photo: the body is only 272 pixels tall in the photo (needs 600): come closer or use a higher-resolution photo"
+ },
+ {
+  "name": "tilted",
+  "h": 1400,
+  "w": 1000,
+  "view": "front",
+  "bodym_side": null,
+  "tilt": {
+   "pitch": 7.5,
+   "roll": 2.5
+  },
+  "prob": "tilted.f32.gz",
+  "error": "front photo: the phone was tilted (8 deg forward, 2 deg sideways): hold it upright (within 5 deg)"
+ },
+ {
+  "name": "empty",
+  "h": 1400,
+  "w": 1000,
+  "view": "front",
+  "bodym_side": null,
+  "tilt": null,
+  "prob": "empty.f32.gz",
+  "error": "front photo: no person found in the photo: stand in the middle of the frame, whole body visible"
+ }
+]

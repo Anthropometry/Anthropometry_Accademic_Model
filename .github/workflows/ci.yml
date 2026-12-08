@@ -63,3 +63,14 @@ jobs:
             sleep 2
           done
           docker logs api; exit 1
+
+  web:
+    # S9: the phone module (JavaScript) must reproduce the Python photo steps exactly (golden cases).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test
+        working-directory: web/anthro-device

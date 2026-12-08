@@ -1,0 +1,104 @@
+"""S9 golden cases: drawn people run through the Python photo steps, saved for the JavaScript tests.
+
+No real people or photos: every input is drawn here from ellipses and bars, blurred into soft probabilities.
+The JavaScript port must reproduce each output exactly (sha256 of the canvas bytes) or refuse with the same
+words. Run from the repository root:  python scripts/make_golden_s9.py
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy import ndimage
+
+from anthro import photo
+from anthro.preprocess import crop_pad_resize
+
+OUT = Path("web/anthro-device/test/golden")
+H, W = 1400, 1000
+
+
+def person(h=H, w=W, cx=500, top=150, height=1100, arms="out", feet="right", hole=False, scale=1.0):
+    yy, xx = np.mgrid[0:h, 0:w]
+    m = np.zeros((h, w), bool)
+    s = height / 1100 * scale
+    head_cy, head_r = top + 70 * s, 70 * s
+    m |= (xx - cx) ** 2 + (yy - head_cy) ** 2 <= head_r ** 2
+    m |= (abs(xx - cx) <= 30 * s) & (yy >= top + 130 * s) & (yy <= top + 170 * s)            # neck
+    m |= (abs(xx - cx) <= 150 * s) & (yy >= top + 170 * s) & (yy <= top + 600 * s)           # torso
+    leg_top, leg_bot = top + 600 * s, top + height * s - 30 * s
+    for side in (-1, 1):
+        lx = cx + side * 70 * s
+        m |= (abs(xx - lx) <= 55 * s) & (yy >= leg_top) & (yy <= leg_bot)                 # legs
+        fx = lx + (60 * s if feet == "right" else -60 * s)
+        m |= (abs(xx - fx) <= 75 * s) & (yy > leg_bot) & (yy <= top + height * s)            # feet
+        if arms == "out":       # A-pose: a bar from the shoulder outwards and down, clear of the torso
+            for t in np.linspace(0, 1, 400):
+                ax, ay = cx + side * (165 * s + 250 * s * t), top + 190 * s + 380 * s * t
+                m |= (xx - ax) ** 2 + (yy - ay) ** 2 <= (28 * s) ** 2
+        elif arms == "forward":  # side view with the arm held forward: a separate run in the upper torso
+            m |= (abs(xx - (cx + 300 * s)) <= 30 * s) & (yy >= top + 300 * s) & (yy <= top + 700 * s)
+            m |= (xx >= cx) & (xx <= cx + 330 * s) & (yy >= top + 200 * s) & (yy <= top + 320 * s)  # shoulder
+    if hole:
+        m &= ~((xx - cx) ** 2 + (yy - (top + 400 * s)) ** 2 <= 12 ** 2)
+    return m
+
+
+def soft(m: np.ndarray) -> np.ndarray:
+    p = ndimage.gaussian_filter(m.astype(np.float32), 1.5)
+    return np.clip(p, 0, 1).astype(np.float32)
+
+
+def save(name: str, arr: np.ndarray) -> str:
+    fn = f"{name}.f32.gz"
+    (OUT / fn).write_bytes(gzip.compress(np.ascontiguousarray(arr, np.float32).tobytes(), 9, mtime=0))
+    return fn
+
+
+def sha(a: np.ndarray) -> str:
+    return hashlib.sha256(np.ascontiguousarray(a, np.uint8).tobytes()).hexdigest()
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    two = person(cx=270, arms="none") | person(cx=760, arms="none", top=200, height=1000)
+    cases = [
+        ("front_ok", person(), "front", None, None),
+        ("front_hole", person(hole=True), "front", None, None),
+        ("side_right", person(arms="none", feet="right"), "side", "left", None),
+        ("side_left", person(arms="none", feet="left"), "side", "left", None),
+        ("side_arm_forward", person(arms="forward"), "side", "left", None),
+        ("two_people", two, "front", None, None),
+        ("feet_cut", person(top=330), "front", None, None),
+        ("too_small", person(top=300, height=500), "front", None, None),
+        ("tilted", person(), "front", None, (7.5, 2.5)),
+        ("empty", np.zeros((H, W), bool), "front", None, None),
+    ]
+    out = []
+    for name, m, view, bodym_side, tilt in cases:
+        p = soft(m)
+        case = {"name": name, "h": H, "w": W, "view": view, "bodym_side": bodym_side,
+                "tilt": None if tilt is None else {"pitch": tilt[0], "roll": tilt[1]},
+                "prob": save(name, p)}
+        try:
+            s = _silhouette(p, view, bodym_side, tilt)
+            case.update(error=None, mask_sha256=sha(s.mask), facing=s.facing, mirrored=s.mirrored,
+                        notes=s.notes, mask_sum=int((s.mask > 0).sum()),
+                        crop_512x256_sha256=sha(crop_pad_resize(s.mask > 127, 512, 256)),
+                        crop_256x128_sha256=sha(crop_pad_resize(s.mask > 127, 256, 128)))
+        except photo.PhotoError as e:
+            case.update(error=str(e))
+        out.append(case)
+    (OUT / "cases.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(f"{len(out)} cases written to {OUT}")
+
+
+def _silhouette(p, view, bodym_side, tilt):
+    return photo.silhouette(np.zeros((1, 1, 3), np.uint8), lambda _rgb: p, view, bodym_side, tilt)
+
+
+if __name__ == "__main__":
+    main()
