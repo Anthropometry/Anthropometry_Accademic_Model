@@ -386,16 +386,16 @@ def _export_onnx(a) -> None:
     from . import export_onnx
     formulas = json.loads(Path(a.formulas).read_text()) if a.formulas else None
     try:
+        photos = sorted(str(p) for p in Path(a.photos).iterdir()
+                        if p.suffix.lower() in (".jpg", ".jpeg", ".png")) if a.photos else None
         summary = export_onnx.export_all(a.ckpt, a.out_dir, data_root=a.data, ansur=formulas,
-                                         n_check=a.check_pairs, quantize=not a.no_int8)
+                                         n_check=a.check_pairs, quantize=not a.no_int8, photos=photos)
     except ValueError as e:
         raise SystemExit(f"refused: {e}") from e
     print(json.dumps(summary, indent=2))
     ok = summary["fp32_passes"]
     print("\nfp32 matches PyTorch" if ok else "\nfp32 does NOT match PyTorch: do not hand over")
-    if "int8_passes" in summary:
-        print("int8 within the S9 limits: hand over the .int8.onnx files" if summary["int8_passes"]
-              else "int8 outside the S9 limits: hand over the float .onnx files")
+    print("hand over:", ", ".join(summary["handover"]))
     print(f"phone files ready: {a.out_dir} (keep private: never in GitHub; licence in MANIFEST.json)")
 
 
@@ -564,7 +564,8 @@ def main(argv: list[str] | None = None) -> None:
     ex.add_argument("--out-dir", required=True)
     ex.add_argument("--formulas", default=None, help="ansur_formulas.json (default: the packaged one)")
     ex.add_argument("--check-pairs", type=int, default=50)
-    ex.add_argument("--no-int8", action="store_true")
+    ex.add_argument("--no-int8", action="store_true", help="skip the smaller versions")
+    ex.add_argument("--photos", default=None, help="real photos: checks the small cutting-out tools")
     ex.set_defaults(fn=_export_onnx)
 
     rx = sub.add_parser("read-export", help="S7-0: check and summarise an AnthropometryDC export folder")

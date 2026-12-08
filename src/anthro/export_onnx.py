@@ -18,12 +18,18 @@ Why these choices:
 * ONNX Runtime Web runs both models on the phone (D-055): one runtime, no second conversion.
 * The legacy TorchScript exporter (`dynamo=False`): it needs no extra package (`onnxscript`) and handles the
   ResNet and DeepLab graphs used here.
-* int8 by dynamic quantisation, checked in cm against the float model; the float file is kept as the fallback
-  when int8 misses the limits in the S9 spec.
+* Smaller files, each checked against the float model and kept only if it passes (D-056): fp16 (half size),
+  and int8 calibrated on BodyM *training* outlines (static, QDQ, per channel; quarter size). The smallest
+  passing version is handed over (`handover` in the summary and MANIFEST). Calibration uses training pairs
+  and the check uses Test-B pairs, so the check is not flattered.
+* The cutting-out tool's small versions are judged on masks, not numbers: overlap (IoU) with the float tool's
+  mask on real photos given with `--photos` (never saved or printed). Without photos they are not handed over.
 * Every export is checked: ONNX against PyTorch on random inputs (graph equivalence) and, when BodyM is
   given, on real Test-B pairs through `predict.model_inputs`, the exact inputs the app will produce.
 
-Challenges: none yet (first version, 8 Dec 2026).
+Challenges: on Ryan's first run (8 Dec 2026) plain dynamic int8 missed the limits (median 1.0 cm, worst 3.9 cm
+on 50 Test-B pairs) while fp32 was exact; fp16 and calibrated int8 were added, and only passing files are
+handed over.
 """
 from __future__ import annotations
 
@@ -43,6 +49,8 @@ LICENCE = ("Trained on BodyM (Amazon), CC BY-NC 4.0: non-commercial use only, wi
 FP32_LIMIT_CM = 0.05           # S9 acceptance: ONNX fp32 vs PyTorch, worst case
 INT8_MEDIAN_LIMIT_CM = 0.3     # S9 acceptance: int8 vs PyTorch, median
 INT8_WORST_LIMIT_CM = 1.0      # S9 acceptance: int8 vs PyTorch, worst case
+FP16_WORST_LIMIT_CM = 0.1      # half precision: expected to be near exact
+SEG_IOU_LIMIT = 0.98           # small cutting-out tool vs the float one, worst photo
 VOC_PERSON = 15                # "person" in the COCO-with-VOC-labels weights
 
 
@@ -65,6 +73,32 @@ def _sha256(path: Path) -> str:
 def _quantize(src: Path, dst: Path) -> None:
     from onnxruntime.quantization import QuantType, quantize_dynamic
     quantize_dynamic(str(src), str(dst), weight_type=QuantType.QInt8)
+
+
+def _fp16(src: Path, dst: Path) -> None:
+    import onnx
+    from onnxconverter_common import float16
+    # Concat joins the image features (converted) and the outline-feature input (kept float for the app); the
+    # converter leaves the two types mismatched, so Concat stays float with casts around it.
+    model = float16.convert_float_to_float16(onnx.load(str(src)), keep_io_types=True,
+                                             op_block_list=[*float16.DEFAULT_OP_BLOCK_LIST, "Concat"])
+    onnx.save(model, str(dst))
+
+
+class _Reader:
+    """Feeds calibration inputs to onnxruntime's static quantiser."""
+
+    def __init__(self, feeds: list[dict]):
+        self.it = iter(feeds)
+
+    def get_next(self):
+        return next(self.it, None)
+
+
+def _quantize_static(src: Path, dst: Path, feeds: list[dict]) -> None:
+    from onnxruntime.quantization import QuantFormat, QuantType, quantize_static
+    quantize_static(str(src), str(dst), _Reader(feeds), quant_format=QuantFormat.QDQ, per_channel=True,
+                    activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8)
 
 
 def _session(path: Path):
@@ -128,14 +162,14 @@ def random_inputs(cfg, n: int = 8, seed: int = 0) -> list[tuple[np.ndarray, np.n
     return out
 
 
-def bodym_inputs(ckpt, data_root, n: int = 50) -> list[tuple[np.ndarray, np.ndarray]]:
-    """Real network inputs for n Test-B pairs, built exactly as the prediction path builds them."""
+def bodym_inputs(ckpt, data_root, n: int = 50, split: str = "testB") -> list[tuple[np.ndarray, np.ndarray]]:
+    """Real network inputs for n pairs of a split, built exactly as the prediction path builds them."""
     from .data import load_split
     from .geometry import GeometryError
     from .predict import PredictError, model_inputs
     _, cfg, xs, _, ck = checkpoint.load(ckpt, "cpu")
-    tb = load_split(data_root, "testB").head(n)
-    root = Path(data_root) / "testB"
+    tb = load_split(data_root, split).head(n)
+    root = Path(data_root) / split
     out, skipped = [], 0
     for r in tb.itertuples(index=False):
         person = {"height_cm": float(r.height_cm), "weight_kg": float(r.weight_kg),
@@ -198,6 +232,32 @@ def segmenter_gap(pretrained: bool, onnx_path, size=(512, 384), seed: int = 0) -
     return float(np.abs(pt - ox).max())
 
 
+def segmenter_iou(ref_path, small_path, photos: list, short_side: int = 512) -> float | None:
+    """Worst mask overlap (IoU), float tool vs a smaller one, on real photos; None without photos."""
+    if not photos:
+        return None
+    from .photo import PhotoError, load_photo
+    ref, small = _session(ref_path), _session(small_path)
+    worst, used = 1.0, 0
+    for p in photos:
+        try:
+            rgb = load_photo(p)
+        except PhotoError:
+            continue                    # a photo the app would refuse is not a test case
+        used += 1
+        h, w = rgb.shape[:2]
+        k = short_side / min(h, w)
+        from PIL import Image
+        small_rgb = Image.fromarray(rgb).resize((round(w * k), round(h * k)), Image.BILINEAR)
+        img = np.asarray(small_rgb, np.float32)
+        x = img.transpose(2, 0, 1)[None]
+        a = ref.run(["person"], {"image": x})[0][0] >= 0.5
+        b = small.run(["person"], {"image": x})[0][0] >= 0.5
+        union = np.logical_or(a, b).sum()
+        worst = min(worst, float(np.logical_and(a, b).sum() / union) if union else 1.0)
+    return worst if used else None
+
+
 # ------------------------------------------------------------------------------------------ config, manifest
 
 def model_config(ck: dict, report: dict | None, ansur: dict | None, routing: dict | None,
@@ -225,10 +285,11 @@ def model_config(ck: dict, report: dict | None, ansur: dict | None, routing: dic
     }
 
 
-def write_manifest(out_dir, files: list[str], model_version: str) -> dict:
+def write_manifest(out_dir, files: list[str], model_version: str, handover: dict | None = None) -> dict:
     out = Path(out_dir)
     manifest = {
         "model_version": model_version,
+        "use": handover or {},
         "created": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "licence": LICENCE,
         "files": {n: {"sha256": _sha256(out / n), "bytes": (out / n).stat().st_size} for n in files},
@@ -238,7 +299,7 @@ def write_manifest(out_dir, files: list[str], model_version: str) -> dict:
 
 
 def export_all(ckpt, out_dir, data_root=None, report=None, ansur=None, routing=None, n_check: int = 50,
-               pretrained_segmenter: bool = True, quantize: bool = True) -> dict:
+               pretrained_segmenter: bool = True, quantize: bool = True, photos: list | None = None) -> dict:
     """The whole S9 package. Returns a summary with every check (numbers only)."""
     from importlib.resources import files as pkg_files
     out = Path(out_dir)
@@ -252,10 +313,12 @@ def export_all(ckpt, out_dir, data_root=None, report=None, ansur=None, routing=N
     if real:
         summary["bodym_fp32_worst_cm"] = round(float(network_gap_cm(ckpt, net_path, real).max()), 4)
     names = [net_path.name]
+    handover = {"model": net_path.name}
     if quantize:
-        q = out / "bodym_r4.int8.onnx"
+        test = real or checks
+        q = out / "bodym_r4.int8.onnx"                 # plain dynamic int8: kept for comparison
         _quantize(net_path, q)
-        gaps = network_gap_cm(ckpt, q, real or checks)
+        gaps = network_gap_cm(ckpt, q, test)
         summary["int8_median_cm"] = round(float(np.median(gaps)), 3)
         summary["int8_worst_cm"] = round(float(gaps.max()), 3)
         summary["int8_on"] = ("BodyM Test-B pairs" if real
@@ -263,13 +326,49 @@ def export_all(ckpt, out_dir, data_root=None, report=None, ansur=None, routing=N
         summary["int8_passes"] = bool(real) and (summary["int8_median_cm"] <= INT8_MEDIAN_LIMIT_CM
                                                  and summary["int8_worst_cm"] <= INT8_WORST_LIMIT_CM)
         names.append(q.name)
+        h = out / "bodym_r4.fp16.onnx"
+        _fp16(net_path, h)
+        gaps = network_gap_cm(ckpt, h, test)
+        summary["fp16_worst_cm"] = round(float(gaps.max()), 3)
+        summary["fp16_passes"] = bool(real) and summary["fp16_worst_cm"] <= FP16_WORST_LIMIT_CM
+        names.append(h.name)
+        if data_root:
+            calib = bodym_inputs(ckpt, data_root, n_check, split="train")
+            summary["calibration_pairs"] = len(calib)
+            if calib:
+                cq = out / "bodym_r4.int8cal.onnx"
+                feeds = [{"x": x, "g": g} if cfg.n_geo else {"x": x} for x, g in calib]
+                _quantize_static(net_path, cq, feeds)
+                gaps = network_gap_cm(ckpt, cq, test)
+                summary["int8cal_median_cm"] = round(float(np.median(gaps)), 3)
+                summary["int8cal_worst_cm"] = round(float(gaps.max()), 3)
+                summary["int8cal_passes"] = bool(real) and (
+                    summary["int8cal_median_cm"] <= INT8_MEDIAN_LIMIT_CM
+                    and summary["int8cal_worst_cm"] <= INT8_WORST_LIMIT_CM)
+                names.append(cq.name)
+        for key, name in (("int8cal_passes", "bodym_r4.int8cal.onnx"), ("int8_passes", q.name),
+                          ("fp16_passes", h.name)):
+            if summary.get(key):
+                handover["model"] = name
+                break
     seg_path, seg_name = export_segmenter(out, pretrained_segmenter)
     summary["segmenter_fp32_worst_prob"] = round(segmenter_gap(pretrained_segmenter, seg_path), 5)
     names.append(seg_path.name)
+    handover["segmenter"] = seg_path.name
     if quantize:
-        sq = out / "segmenter.int8.onnx"
+        sq, sh = out / "segmenter.int8.onnx", out / "segmenter.fp16.onnx"
         _quantize(seg_path, sq)
-        names.append(sq.name)
+        _fp16(seg_path, sh)
+        names += [sq.name, sh.name]
+        summary["segmenter_photos_checked"] = len(photos or [])
+        for label, path in (("int8", sq), ("fp16", sh)):
+            iou = segmenter_iou(seg_path, path, photos or [])
+            summary[f"segmenter_{label}_worst_iou"] = None if iou is None else round(iou, 4)
+            summary[f"segmenter_{label}_passes"] = iou is not None and iou >= SEG_IOU_LIMIT
+        for label, path in (("int8", sq), ("fp16", sh)):
+            if summary[f"segmenter_{label}_passes"]:
+                handover["segmenter"] = path.name
+                break
     report = report if report is not None else _maybe_json(Path(ckpt).parent / "eval_report.json")
     ansur = ansur if ansur is not None else json.loads(
         (pkg_files("anthro") / "data" / "ansur_formulas.json").read_text())
@@ -280,8 +379,9 @@ def export_all(ckpt, out_dir, data_root=None, report=None, ansur=None, routing=N
     names.append("model_config.json")
     summary["fp32_passes"] = summary["random_fp32_worst_cm"] <= FP32_LIMIT_CM and (
         not real or summary["bodym_fp32_worst_cm"] <= FP32_LIMIT_CM)
-    manifest = write_manifest(out, names, conf["model_version"])
+    manifest = write_manifest(out, names, conf["model_version"], handover)
     summary["files"] = {n: round(v["bytes"] / 1e6, 1) for n, v in manifest["files"].items()}
+    summary["handover"] = [handover["model"], handover["segmenter"], "model_config.json", "MANIFEST.json"]
     return summary
 
 
