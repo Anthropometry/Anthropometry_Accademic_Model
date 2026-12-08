@@ -109,5 +109,6 @@ Per person, against the Python pipeline (same masks → same numbers) and agains
 ## Open questions for Ryan
 
 1. Test phone model (for the timing target)?
-2. Where Stitch Connect is hosted (so the model files are served from the same origin)?
+2. ~~Where Stitch Connect is hosted~~ Cloudflare (Ryan, 8 Dec 2026). Cloudflare limits each static file to 25 MiB:
+   the fp16 files (~21.4 MiB each) fit; the float32 files (~43 MiB) do not.
 3. JavaScript tests use Node's built-in test runner (no new dependency). Agreed?
