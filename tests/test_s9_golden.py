@@ -26,3 +26,22 @@ def test_golden_inputs_still_give_the_committed_results():
         got = g.expected(p, c["view"], c["bodym_side"], tilt)
         want = {k: c[k] for k in got}
         assert got == want, c["name"]
+
+
+def _close(a, b):
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(_close(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(_close(x, y) for x, y in zip(a, b, strict=True))
+    if isinstance(a, float) and isinstance(b, float):
+        return abs(a - b) <= 1e-9 * max(1.0, abs(b))
+    return a == b
+
+
+def test_outline_feature_cases_are_current():
+    """Stage 2 cases: the profile checksums and integers exactly, the features to 1e-9 (numpy versions)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_golden_s9 as g
+    fresh = g.geometry_cases()
+    committed = json.loads((GOLDEN / "geometry_cases.json").read_text())
+    assert _close(fresh, committed), "geometry cases are stale: run python scripts/make_golden_s9.py"

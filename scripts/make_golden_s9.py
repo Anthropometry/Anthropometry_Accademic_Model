@@ -86,7 +86,9 @@ def main() -> None:
         case.update(expected(p, view, bodym_side, tilt))
         out.append(case)
     (OUT / "cases.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(f"{len(out)} cases written to {OUT}")
+    geo_out = geometry_cases()
+    (OUT / "geometry_cases.json").write_text(json.dumps(geo_out, indent=1) + "\n")
+    print(f"{len(out)} photo cases and {len(geo_out)} outline-feature cases written to {OUT}")
 
 
 def expected(p, view, bodym_side, tilt) -> dict:
@@ -105,6 +107,75 @@ def _silhouette(p, view, bodym_side, tilt):
     return photo.silhouette(np.zeros((1, 1, 3), np.uint8), lambda _rgb: p, view, bodym_side, tilt)
 
 
+
+
+# ------------------------------------------------------------- stage 2: outline features (no model needed)
+
+GEO_PAIRS = [("front_ok", "side_right"), ("front_ok", "side_left"), ("front_hole", "side_left")]
+# A made-up fit (NOT r4's): exercises correction, standardising and clipping with known numbers. The real fit
+# lives in model_config.json (from the checkpoint, never committed); model_cases.json checks it end to end.
+TEST_FIT = {
+    "params": None,
+    "correction": {lv: {"intercept": 0.9 + 0.01 * i, "coef": [0.05, 0.002, -0.01, 0.03, 0.04]}
+                   for i, lv in enumerate(("chest", "waist", "hip"))},
+    "scaler": {"mean": [40.0, 30.0, 120.0, 125.0, 0.75, 0.5, 0.3] * 3 + [1.0, 0.01, 830.0, 0.9],
+               "std": [5.0, 4.0, 15.0, 15.0, 0.1, 0.05, 0.4] * 3 + [0.3, 0.02, 10.0, 0.3]},
+}
+
+
+def sha_f32(a) -> str:
+    return hashlib.sha256(np.asarray(a, np.float32).tobytes()).hexdigest()
+
+
+def _plain(v):
+    v = float(v)
+    return None if np.isnan(v) else v
+
+
+def geometry_cases() -> list[dict]:
+    """Outline features of drawn pairs: the level table (before standardising) and `g` under TEST_FIT."""
+    import tempfile
+
+    import pandas as pd
+    from PIL import Image
+
+    from anthro import geometry as geo
+    from anthro import geometry_fit as gfit
+    from anthro.config import HEIGHT_COL, SEX_COL, SUBJECT_COL, WEIGHT_COL
+    cases = {c["name"]: c for c in json.loads((OUT / "cases.json").read_text())}
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for f, s in GEO_PAIRS:
+            masks = []
+            for name in (f, s):
+                c = cases[name]
+                p = np.frombuffer(gzip.decompress((OUT / c["prob"]).read_bytes()), np.float32)
+                masks.append(_silhouette(p.reshape(c["h"], c["w"]), c["view"], c["bodym_side"], None).mask)
+            fp, sp = Path(tmp) / "f.png", Path(tmp) / "s.png"
+            Image.fromarray(masks[0]).save(fp)
+            Image.fromarray(masks[1]).save(sp)
+            for person in ({"height_cm": 170.0, "weight_kg": 65.0, "sex": "female"},
+                           {"height_cm": 182.5, "weight_kg": 88.0, "sex": "male"}):
+                try:
+                    m = gfit.measure_pair(fp, sp, person["height_cm"])
+                except geo.GeometryError:
+                    m = None
+                df = pd.DataFrame({HEIGHT_COL: [person["height_cm"]], WEIGHT_COL: [person["weight_kg"]],
+                                   SEX_COL: [person["sex"]], SUBJECT_COL: ["p"]})
+                t = gfit.level_table(df, gfit.single_cache(m), None)
+                tc = gfit.apply_correction(t, TEST_FIT)
+                out.append({"front": f, "side": s, "person": person,
+                            "profile": None if m is None else {
+                                "mask_px_height": float(m["mask_px_height"]),
+                                "sil_volume_l": float(m["sil_volume_l"]),
+                                "edge_soft": float(m["edge_soft"]),
+                                "w_cm_sha256": sha_f32(m["w_cm"]),
+                                "d_cm_sha256": sha_f32(m["d_cm"]),
+                                "n_runs": [int(v) for v in m["n_runs"]]},
+                            "table": {k: _plain(tc[k].iloc[0]) for k in gfit.feature_names()},
+                            "g_test_fit": [float(v) for v in gfit.feature_matrix(t, TEST_FIT)[0]],
+                            "in_range_test_fit": gfit.features_in_range(t, TEST_FIT)})
+    return out
 
 
 # ------------------------------------------------------------------ stage 2/3 cases (needs the real r4 model)

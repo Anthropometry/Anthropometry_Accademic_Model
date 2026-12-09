@@ -3,7 +3,8 @@
 Everything the Stitch Connect team needs to run the body-measurement model in the browser, offline.
 Spec: [specs/s9-on-device/spec.md](../../specs/s9-on-device/spec.md) (approved 8 Dec 2026). Decisions D-050, D-055, D-056.
 
-**Status (9 Dec 2026):** `model_cases.json` (expected model outputs) needs Ryan's run of notebook 09 cell 4b.  stage 1 (photo steps) done and checked byte for byte against Python. Stage 2 (the 25
+**Status (9 Dec 2026):** stage 2 done: `src/geometry.js` computes the 25 outline features, bit-identical
+profiles and features within 1e-6 of Python (test/geometry.test.js).  `model_cases.json` (expected model outputs) needs Ryan's run of notebook 09 cell 4b.  stage 1 (photo steps) done and checked byte for byte against Python. Stage 2 (the 25
 outline features) and stage 3 (`measure()`, formulas, output) are being built here; until then the app uses
 the `server` backend behind the same `measure()` call.
 
@@ -59,7 +60,8 @@ measures the effect against Python on real photos.
   hip_C_hat hip_DW hip_side_split hip_merge fullness edge_soft mask_px_height geo_ok`, measured on the full
   960 × 720 canvases, corrected and standardised with `geo_fit` (`(value − mean) / std`, missing → 0, clipped
   to ±6). Python: `src/anthro/geometry.py`, `src/anthro/geometry_fit.py` (`measure_pair`, `level_table`,
-  `apply_correction`, `feature_matrix`). JavaScript: stage 2, coming here.
+  `apply_correction`, `feature_matrix`). JavaScript: `src/geometry.js` → `measurePair`, `levelTable`,
+  `featureVector`, `featuresInRange`.
 
 ## 3. Which way the side photo faces
 
@@ -93,10 +95,13 @@ with a note.
   `crop_256x128_sha256`), or the exact refusal text. Cases: front, front with a hole, side facing right, side
   facing left, side with the arm forward (refused), two people (refused), feet cut off (refused), body too
   small (refused), phone tilted (refused), empty (refused).
+- `geometry_cases.json`: for 3 drawn front/side pairs × 2 people, the width/depth profiles (checksums), the
+  level table and `g` under a made-up fit (TEST_FIT in the script; r4's fit is in `model_config.json`).
 - `model_cases.json` (from notebook 09, cell 4b, real r4 model): for 3 front/side pairs, the 25 features `g`,
   the number channels, `z` and the 14 values in cm from PyTorch and from `bodym_r4.fp16.onnx`.
 
-Run: `node --test` in this folder (Node 22). All 14 stage-1 tests pass.
+Run: `node --test` in this folder (Node 22). With the real config, `ANTHRO_MODEL_CONFIG=path/to/model_config.json
+node --test` also checks `g` against `model_cases.json` (skipped otherwise).
 
 ## 6. Licence
 
