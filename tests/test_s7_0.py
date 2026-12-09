@@ -406,7 +406,7 @@ def test_cli_read_export_prints_counts_only(tmp_path, capsys):
 def test_packaged_ansur_formulas_are_used_by_default(run):
     doc = predict.predict(run["front"], run["side"], 165, "female", run["ckpt"], weight_kg=60)
     assert output.validate(doc) == []
-    assert sum(v["quality"] == "derived" for v in doc["measurements"].values()) == 10   # 9 + front length
+    assert sum(v["quality"] == "derived" for v in doc["measurements"].values()) == 11   # + front, navel waist
 
 
 def test_packaged_black_fitted_inseam_is_flagged_and_warned(run):
@@ -417,9 +417,8 @@ def test_packaged_black_fitted_inseam_is_flagged_and_warned(run):
     assert not any("D-0" in w for w in doc["warnings"])            # no internal references shown to users
 
 
-def test_waist_falls_back_to_the_photo_model_marked_differs_until_ansur_is_refit(run):
-    # The packaged formula file predates D-047 (no waist formula): the photo model's waist is used, honestly
-    # marked as a different definition.
+def test_waist_comes_from_ansur_at_the_navel_after_the_refit(run):
+    # D-047: the refit (8 Dec 2026) holds a navel-waist formula, ranked before the photo model.
     doc = predict.predict(run["front"], run["side"], 165, "female", run["ckpt"], weight_kg=60)
     w = doc["measurements"]["waist_girth"]
-    assert w["source"] == "photo_model" and w["definition_match"] == "differs"
+    assert w["source"] == "ansur" and w["definition_match"] == "same"

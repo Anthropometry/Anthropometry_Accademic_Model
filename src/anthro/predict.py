@@ -82,8 +82,9 @@ def _tw_fit(ck: dict, data_root: str | None) -> dict:
     return typical_weight.fit(load_split(data_root, "train"))
 
 
-def run_model(net, cfg, xs, ys, ck, front_path, side_path, person):
-    """BodyM's 14 values for one pair, retake reasons, and the geometry table (None if not hybrid)."""
+def model_inputs(cfg, xs, ck, front_path, side_path, person):
+    """The network's two inputs (image stack, outline features), retake reasons and the geometry table.
+    Separate from `run_model` so the ONNX export (S9) is checked on exactly these inputs."""
     front, side = load_mask(front_path), load_mask(side_path)
     for name, m in (("front", front), ("side", side)):
         c = check_silhouette(m)
@@ -121,6 +122,12 @@ def run_model(net, cfg, xs, ys, ck, front_path, side_path, person):
         table = gfit.apply_correction(t, geo_fit)
         if m is not None and not bool(t["geo_ok"].iloc[0]):
             reasons.append("chest, waist or hip level could not be found on the outline: retake the photos")
+    return x, g, reasons, table
+
+
+def run_model(net, cfg, xs, ys, ck, front_path, side_path, person):
+    """BodyM's 14 values for one pair, retake reasons, and the geometry table (None if not hybrid)."""
+    x, g, reasons, table = model_inputs(cfg, xs, ck, front_path, side_path, person)
     from .model import forward
     with torch.no_grad():
         z = forward(net, x, g).cpu().numpy()

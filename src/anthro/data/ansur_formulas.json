@@ -52,6 +52,74 @@
     }
   },
   "formulas": {
+    "waist_girth": {
+      "female": {
+        "kind": "extended",
+        "inputs": [
+          "height_cm",
+          "weight_kg",
+          "bmi",
+          "chest",
+          "shoulder-breadth",
+          "thigh",
+          "calf",
+          "wrist",
+          "hip"
+        ],
+        "intercept": 12.641789137000288,
+        "coef": [
+          0.26320636925169766,
+          0.24397670947573996,
+          2.2531260193395357,
+          0.19151625396873945,
+          -0.256807169571776,
+          -0.3931118201164845,
+          -0.963728680546671,
+          -0.8706519058200732,
+          0.2108036918776777
+        ],
+        "mae_cm": 3.49,
+        "pct_within": 28.2,
+        "range_cm": [
+          66.5,
+          111.50500000000007
+        ],
+        "definition_match": "same"
+      },
+      "male": {
+        "kind": "extended",
+        "inputs": [
+          "height_cm",
+          "weight_kg",
+          "bmi",
+          "chest",
+          "shoulder-breadth",
+          "thigh",
+          "calf",
+          "wrist",
+          "hip"
+        ],
+        "intercept": 29.929089744912346,
+        "coef": [
+          0.15581585787285274,
+          0.3050560712228701,
+          1.700996299393072,
+          0.17656697171677338,
+          -0.7222232061436574,
+          -0.6147501554362049,
+          -0.5930513419776966,
+          -0.9880456055793221,
+          0.5294950709495451
+        ],
+        "mae_cm": 3.4,
+        "pct_within": 27.8,
+        "range_cm": [
+          72.481,
+          121.4
+        ],
+        "definition_match": "same"
+      }
+    },
     "neck_girth": {
       "female": {
         "kind": "extended",
@@ -298,7 +366,7 @@
           36.485,
           49.415000000000006
         ],
-        "definition_match": "differs"
+        "definition_match": "same"
       },
       "male": {
         "kind": "extended",
@@ -333,7 +401,7 @@
           41.5,
           54.819
         ],
-        "definition_match": "differs"
+        "definition_match": "same"
       }
     },
     "inseam": {
@@ -414,7 +482,7 @@
           80.985,
           103.215
         ],
-        "definition_match": "differs"
+        "definition_match": "presumed"
       },
       "male": {
         "kind": "extended",
@@ -449,7 +517,7 @@
           87.5,
           110.89999999999999
         ],
-        "definition_match": "differs"
+        "definition_match": "presumed"
       }
     },
     "waist_to_hip": {
@@ -486,7 +554,7 @@
           8.084999999999996,
           20.10000000000001
         ],
-        "definition_match": "differs"
+        "definition_match": "presumed"
       },
       "male": {
         "kind": "basic",
@@ -507,7 +575,7 @@
           10.300000000000008,
           22.39999999999999
         ],
-        "definition_match": "differs"
+        "definition_match": "presumed"
       }
     },
     "waist_to_knee": {
@@ -544,7 +612,7 @@
           46.36999999999999,
           60.0
         ],
-        "definition_match": "differs"
+        "definition_match": "presumed"
       }
     },
     "shoulder_to_knee": {
@@ -660,11 +728,11 @@
   "mix": {
     "chest": {
       "kept": false,
-      "intercept": -1.2890935083193398,
+      "intercept": -1.3763770026912425,
       "coef": [
-        0.979387872999246,
-        0.03762179160558365,
-        -0.40704483990819923
+        0.9718535761275973,
+        0.046024512748892854,
+        -0.39127096128167965
       ],
       "inputs": [
         "photo",
@@ -675,16 +743,16 @@
         "photo_model": {
           "mae_cm": 1.71,
           "p90_cm": 3.33,
-          "pct_within": 55.0,
+          "pct_within": 54.5,
           "pct_within_2": 66.8,
           "pct_within_3": 85.6,
           "people": 202
         },
         "mix": {
           "mae_cm": 1.76,
-          "p90_cm": 3.69,
+          "p90_cm": 3.64,
           "pct_within": 57.9,
-          "pct_within_2": 65.3,
+          "pct_within_2": 64.9,
           "pct_within_3": 86.1,
           "people": 202
         }
@@ -692,11 +760,11 @@
     },
     "waist": {
       "kept": false,
-      "intercept": -0.4063239367576159,
+      "intercept": -0.5179040111690085,
       "coef": [
-        0.9762629966457405,
-        0.030593399768507706,
-        -0.20775679670890987
+        0.9726838093177012,
+        0.03502672255701872,
+        -0.160501895664382
       ],
       "inputs": [
         "photo",
@@ -705,18 +773,18 @@
       ],
       "validation": {
         "photo_model": {
-          "mae_cm": 1.81,
+          "mae_cm": 1.82,
           "p90_cm": 4.06,
-          "pct_within": 56.4,
-          "pct_within_2": 69.8,
+          "pct_within": 55.9,
+          "pct_within_2": 69.3,
           "pct_within_3": 79.7,
           "people": 202
         },
         "mix": {
           "mae_cm": 1.84,
-          "p90_cm": 4.17,
+          "p90_cm": 4.22,
           "pct_within": 55.0,
-          "pct_within_2": 69.8,
+          "pct_within_2": 69.3,
           "pct_within_3": 78.2,
           "people": 202
         }
