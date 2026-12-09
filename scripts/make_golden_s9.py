@@ -100,5 +100,76 @@ def _silhouette(p, view, bodym_side, tilt):
     return photo.silhouette(np.zeros((1, 1, 3), np.uint8), lambda _rgb: p, view, bodym_side, tilt)
 
 
+
+
+# ------------------------------------------------------------------ stage 2/3 cases (needs the real r4 model)
+
+PERSON = {"height_cm": 170.0, "weight_kg": 65.0, "sex": "female"}
+
+
+def model_cases(ckpt, onnx_path=None, out_file=None) -> list[dict]:
+    """For every accepted drawn case: the 25 outline features, the 3 number channels, the network output
+    (standardised and in cm) from PyTorch and, if given, from the ONNX file. Run in Colab (notebook 09) where
+    the trained model lives; the result is numbers only and may be committed."""
+    import tempfile
+
+    import torch
+    from PIL import Image
+
+    from anthro import checkpoint
+    from anthro.model import forward
+    from anthro.predict import model_inputs
+    net, cfg, xs, ys, ck = checkpoint.load(ckpt, "cpu")
+    sess = None
+    if onnx_path:
+        import onnxruntime as ort
+        sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    cases = json.loads((OUT / "cases.json").read_text())
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        masks = {}
+        for c in cases:
+            if c["error"]:
+                continue
+            raw = gzip.decompress((OUT / c["prob"]).read_bytes())
+            p = np.frombuffer(raw, np.float32).reshape(c["h"], c["w"])
+            masks[c["name"]] = _silhouette(p, c["view"], c["bodym_side"], None).mask
+        pairs = [("front_ok", "side_right"), ("front_ok", "side_left"), ("front_hole", "side_left")]
+        for f, s in pairs:
+            fp, sp = Path(tmp) / "f.png", Path(tmp) / "s.png"
+            Image.fromarray(masks[f]).save(fp)
+            Image.fromarray(masks[s]).save(sp)
+            x, g, reasons, _ = model_inputs(cfg, xs, ck, fp, sp, PERSON)
+            with torch.no_grad():
+                z = forward(net, x, g).numpy()
+            img = x[0, :2].numpy().astype(np.float32).tobytes()
+            row = {"front": f, "side": s, "person": PERSON, "reasons": reasons,
+                   "img_h": cfg.img_h, "img_w": cfg.img_w,
+                   "x_image_sha256": hashlib.sha256(img).hexdigest(),
+                   "x_numbers": [float(v) for v in x[0, 2:, 0, 0].numpy()],
+                   "g": [float(v) for v in g[0].numpy()],
+                   "z_torch": [float(v) for v in z[0]],
+                   "cm_torch": [round(float(v), 4) for v in ys.decode(z)[0]]}
+            if sess is not None:
+                feeds = {"x": x.numpy().astype(np.float32)}
+                if "g" in {i.name for i in sess.get_inputs()}:
+                    feeds["g"] = g.numpy().astype(np.float32)
+                zo = sess.run(["z"], feeds)[0]
+                row["cm_onnx"] = [round(float(v), 4) for v in ys.decode(zo)[0]]
+            out.append(row)
+    if out_file:
+        Path(out_file).write_text(json.dumps({"model": str(Path(ckpt).name), "cases": out}, indent=1) + "\n")
+    return out
+
+
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", help="trained model: also write the stage 2/3 cases")
+    ap.add_argument("--onnx", help="the ONNX file to check as well (e.g. bodym_r4.fp16.onnx)")
+    ap.add_argument("--out", default=str(OUT / "model_cases.json"))
+    a = ap.parse_args()
+    if a.ckpt:
+        print(len(model_cases(a.ckpt, a.onnx, a.out)), "model cases written to", a.out)
+    else:
+        main()
