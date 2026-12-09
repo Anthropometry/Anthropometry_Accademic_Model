@@ -83,17 +83,22 @@ def main() -> None:
         case = {"name": name, "h": H, "w": W, "view": view, "bodym_side": bodym_side,
                 "tilt": None if tilt is None else {"pitch": tilt[0], "roll": tilt[1]},
                 "prob": save(name, p)}
-        try:
-            s = _silhouette(p, view, bodym_side, tilt)
-            case.update(error=None, mask_sha256=sha(s.mask), facing=s.facing, mirrored=s.mirrored,
-                        notes=s.notes, mask_sum=int((s.mask > 0).sum()),
-                        crop_512x256_sha256=sha(crop_pad_resize(s.mask > 127, 512, 256)),
-                        crop_256x128_sha256=sha(crop_pad_resize(s.mask > 127, 256, 128)))
-        except photo.PhotoError as e:
-            case.update(error=str(e))
+        case.update(expected(p, view, bodym_side, tilt))
         out.append(case)
     (OUT / "cases.json").write_text(json.dumps(out, indent=1) + "\n")
     print(f"{len(out)} cases written to {OUT}")
+
+
+def expected(p, view, bodym_side, tilt) -> dict:
+    """Python photo steps on one probability map: canvas and network images, or the refusal."""
+    try:
+        s = _silhouette(p, view, bodym_side, tilt)
+    except photo.PhotoError as e:
+        return {"error": str(e)}
+    return {"error": None, "mask_sha256": sha(s.mask), "facing": s.facing, "mirrored": s.mirrored,
+            "notes": s.notes, "mask_sum": int((s.mask > 0).sum()),
+            "crop_512x256_sha256": sha(crop_pad_resize(s.mask > 127, 512, 256)),
+            "crop_256x128_sha256": sha(crop_pad_resize(s.mask > 127, 256, 128))}
 
 
 def _silhouette(p, view, bodym_side, tilt):
