@@ -3,7 +3,7 @@
 Everything the Stitch Connect team needs to run the body-measurement model in the browser, offline.
 Spec: [specs/s9-on-device/spec.md](../../specs/s9-on-device/spec.md) (approved 8 Dec 2026). Decisions D-050, D-055, D-056.
 
-**Status (9 Dec 2026):** stage 1 (photo steps) done and checked byte for byte against Python. Stage 2 (the 25
+**Status (9 Dec 2026):** `model_cases.json` (expected model outputs) needs Ryan's run of notebook 09 cell 4b.  stage 1 (photo steps) done and checked byte for byte against Python. Stage 2 (the 25
 outline features) and stage 3 (`measure()`, formulas, output) are being built here; until then the app uses
 the `server` backend behind the same `measure()` call.
 
@@ -40,15 +40,17 @@ measures the effect against Python on real photos.
 
 | | Name | Shape | Type | Meaning |
 | --- | --- | --- | --- | --- |
-| in | `x` | [1, 5, **512, 256**] | float32 | channels: front mask, side mask, height, weight, male |
+| in | `x` | [1, 5, H, W] (r4: **256, 128**) | float32 | channels: front mask, side mask, height, weight, male |
 | in | `g` | [1, 25] | float32 | the 25 outline features (standardised) |
 | out | `z` | [1, 14] | float32 | the 14 BodyM measurements, standardised |
 
-- Image size is **512 × 256** (H × W) for r4, not 256 × 128 (that was an earlier default). Always read it from
-  `model_config.json` → `network.img_h`, `network.img_w`.
-- Channels 0–1: `cropPadResize(mask, 512, 256) / 255` (soft edges kept from the resize).
+- Image size: **read it from `model_config.json` → `network.img_h`, `network.img_w`** (r4's checkpoint: 256 × 128).
+  Every validated r4 number (Test-A/B scores, the expected errors, the export check) was computed at that size.
+  An earlier version of this README said 512 × 256: that was wrong (it came from the training notes, which
+  disagree with the checkpoint; being checked, see docs/CHALLENGES.md). Never hard-code the size.
+- Channels 0–1: `cropPadResize(mask, img_h, img_w) / 255` (soft edges kept from the resize).
 - Channels 2–3: `(height_cm − x_scaler.mean[0]) / x_scaler.std[0]`, same for weight with index 1, each filled over
-  the whole 512 × 256 plane. Channel 4: 1 for male, 0 for female, filled the same way.
+  the whole image plane. Channel 4: 1 for male, 0 for female, filled the same way.
 - No weight given: use the typical weight for the height and sex (`typical_weight` in the config) and flag
   `weight_assumed`.
 - Output in cm: `cm[i] = z[i] × y_scaler.std[i] + y_scaler.mean[i]`, in the order of `network.output`.
