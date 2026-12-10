@@ -55,7 +55,9 @@ def test_int8_is_checked_in_cm(exported):
 
 def test_config_holds_everything_the_phone_needs(exported):
     run, out, _ = exported
-    conf = json.loads((out / "model_config.json").read_text())
+    text = (out / "model_config.json").read_text()
+    assert "NaN" not in text and "Infinity" not in text          # browsers' JSON.parse refuses them
+    conf = json.loads(text)
     _, cfg, *_ = checkpoint.load(run["ckpt"], "cpu")
     assert conf["network"]["img_h"] == cfg.img_h and conf["network"]["n_geo"] == cfg.n_geo
     for key in ("x_scaler", "y_scaler", "geo_fit", "ansur_formulas", "routing", "catalogue",
@@ -109,3 +111,11 @@ def test_nothing_small_is_handed_over_when_it_misses_the_limits(tmp_path, monkey
                                pretrained_segmenter=False)
     assert s["handover"][:2] == ["bodym_r4.onnx", "segmenter.onnx"]      # no photos: float segmenter
     assert s["segmenter_int8_passes"] is False and s["segmenter_int8_worst_iou"] is None
+
+
+def test_strict_json_turns_nan_and_infinity_into_null():
+    doc = {"a": float("nan"), "b": [1.0, float("inf"), np.float32("nan")], "c": np.array([1.0, np.nan]),
+           "d": {"e": -np.inf, "f": "x"}, "g": (2, 3)}
+    assert export_onnx.strict_json(doc) == {"a": None, "b": [1.0, None, None], "c": [1.0, None],
+                                            "d": {"e": None, "f": "x"}, "g": [2, 3]}
+    json.dumps(export_onnx.strict_json(doc), allow_nan=False)

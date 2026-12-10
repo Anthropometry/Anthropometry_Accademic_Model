@@ -2,6 +2,13 @@
 
 Only numbers from Ryan's real runs go here, each with its date, data fingerprint and commit.
 
+## S9 — Expected outputs for the app (9 Dec 2026, notebook 09 cell 4b)
+
+Three drawn front/side pairs (no real people) through the real r4 model: `web/anthro-device/test/golden/
+model_cases.json`. The fp16 phone file differs from PyTorch by at most 0.005 cm on the 42 values. The side photo
+facing right (mirrored) and facing left give identical results, so the mirroring is correct. The drawn bodies
+fall outside the training range (retake reason given), which is expected: they are test inputs, not people.
+
 ## S9 — Phone files (8 Dec 2026, notebook 09, branch s9-export)
 
 Each version checked against the original PyTorch model on 50 BodyM Test-B pairs (cm, largest of the 14 per
@@ -212,6 +219,9 @@ Reading:
 ## S3b — Final test, scored once: run r4 on Test-A and Test-B (17 Nov 2026)
 
 Run r4 (cm loss, 512×256 images, 25 geometric features), chosen on validation before this run.
+**Correction (9 Dec 2026):** r4's checkpoint is set to 256×128, and Ryan's check confirms it was trained at that
+size (100 Test-B pairs: 1.27 cm average error at 256×128, 2.53 cm at 512×256). Every r4 score here was computed
+at 256×128; the "512×256" label above is wrong.
 95% confidence intervals from 1,000 resamples of people.
 
 ### % of people within ±1.5 cm (headline) and MAE

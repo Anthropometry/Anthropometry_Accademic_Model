@@ -33,7 +33,7 @@ photos over the internet: test volunteers must be told (consent text), and it is
 | 2. Cut out the body | DeepLabV3-ResNet101 (230 MB) | **DeepLabV3-MobileNetV3** (ONNX, int8 ~11 MB; D-055), crop-then-segment, edge refinement |
 | 3. BodyM canvas (crop head to heel, 832 px body on 960 × 720, mirror side, pure 0/255) | `photo.to_bodym` | JavaScript port, **pixel-identical** |
 | 4. 25 outline measurements | `geometry`, `geometry_fit` | JavaScript port |
-| 5. Network (5 channels, **512 × 256**, + 25 features) | `best.pt` (r4, 44.8 MB) | `bodym_r4.onnx` (int8 ~11 MB; fp32 fallback) |
+| 5. Network (5 channels, **256 × 128** for r4, + 25 features) | `best.pt` (r4, 44.8 MB) | `bodym_r4.fp16.onnx` (22.4 MB; int8 failed its checks, D-056) |
 | 6. ANSUR formulas (incl. Black-fitted), routing, range and order checks, output | `predict`, `ansur`, `output` | JavaScript port reading `model_config.json` |
 
 Runtime: **ONNX Runtime Web** (WebAssembly; WebGPU where present) (D-055). First load about 30–35 MB, cached by

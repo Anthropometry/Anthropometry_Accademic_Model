@@ -29,7 +29,8 @@ Why these choices:
 
 Challenges: on Ryan's first run (8 Dec 2026) plain dynamic int8 missed the limits (median 1.0 cm, worst 3.9 cm
 on 50 Test-B pairs) while fp32 was exact; fp16 and calibrated int8 were added, and only passing files are
-handed over.
+handed over. Stage 3 of the phone code found that the evaluation report has NaN for groups with no people,
+which Python writes as `NaN` and browsers refuse; model_config.json is now strict JSON (NaN -> null).
 """
 from __future__ import annotations
 
@@ -60,6 +61,22 @@ def _json_default(o):
     if isinstance(o, np.ndarray | torch.Tensor):
         return np.asarray(o).tolist()
     raise TypeError(f"not JSON-serialisable: {type(o).__name__}")
+
+
+def strict_json(o):
+    """NaN and infinity -> None, recursively: browsers' JSON.parse refuses Python's `NaN` (the evaluation
+    report has NaN for groups with no people)."""
+    if isinstance(o, dict):
+        return {k: strict_json(v) for k, v in o.items()}
+    if isinstance(o, list | tuple):
+        return [strict_json(v) for v in o]
+    if isinstance(o, np.ndarray | torch.Tensor):
+        return strict_json(np.asarray(o).tolist())
+    if isinstance(o, np.generic):
+        o = o.item()
+    if isinstance(o, float) and not np.isfinite(o):
+        return None
+    return o
 
 
 def _sha256(path: Path) -> str:
@@ -375,7 +392,8 @@ def export_all(ckpt, out_dir, data_root=None, report=None, ansur=None, routing=N
     routing = routing if routing is not None else json.loads(
         (pkg_files("anthro") / "data" / "routing_default.json").read_text())
     conf = model_config(ck, report, ansur, routing, seg_name)
-    (out / "model_config.json").write_text(json.dumps(conf, indent=1, default=_json_default) + "\n")
+    (out / "model_config.json").write_text(json.dumps(strict_json(conf), indent=1, default=_json_default,
+                                                          allow_nan=False) + "\n")
     names.append("model_config.json")
     summary["fp32_passes"] = summary["random_fp32_worst_cm"] <= FP32_LIMIT_CM and (
         not real or summary["bodym_fp32_worst_cm"] <= FP32_LIMIT_CM)

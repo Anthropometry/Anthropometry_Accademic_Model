@@ -1,0 +1,4109 @@
+{
+ "config": {
+  "format": "anthro-device-config/1",
+  "model_version": "r4",
+  "package_version": "0.1.0",
+  "output_schema": "anthro-output/1",
+  "catalogue_version": "anthropometrydc-measurements@807cd85",
+  "network": {
+   "img_h": 64,
+   "img_w": 32,
+   "n_geo": 25,
+   "channels": [
+    "front",
+    "side",
+    "height",
+    "weight",
+    "male"
+   ],
+   "output": [
+    "ankle",
+    "arm-length",
+    "bicep",
+    "calf",
+    "chest",
+    "forearm",
+    "height",
+    "hip",
+    "leg-length",
+    "shoulder-breadth",
+    "shoulder-to-crotch",
+    "thigh",
+    "waist",
+    "wrist"
+   ]
+  },
+  "x_scaler": {
+   "mean": [
+    168.34122169813483,
+    72.82832324701366
+   ],
+   "std": [
+    8.401653453450303,
+    9.12493058927165
+   ]
+  },
+  "y_scaler": {
+   "mean": [
+    87.44471983373306,
+    87.18062400625296,
+    87.17088999019919,
+    87.2169067774743,
+    86.781073761856,
+    86.14063056923995,
+    87.06304532601136,
+    86.49634744870258,
+    86.18976578691526,
+    86.25051216081728,
+    86.5378950627735,
+    86.65242172204411,
+    87.14275350936653,
+    86.62292317386465
+   ],
+   "std": [
+    5.690532989940669,
+    5.13456009996531,
+    4.554080141231074,
+    5.516710087446879,
+    4.70774784385885,
+    5.005004431738918,
+    5.638077349495534,
+    5.774747016322655,
+    5.41803008406697,
+    5.217619840955089,
+    5.513894969947938,
+    5.160220081595832,
+    5.287421743694107,
+    5.676567152313636
+   ]
+  },
+  "geo_fit": {
+   "params": {
+    "armpit_band": [
+     0.12,
+     0.4
+    ],
+    "chest_offset": 0.0,
+    "chest_fallback": 0.27,
+    "waist_band": [
+     0.3,
+     0.46
+    ],
+    "hip_band": [
+     0.47,
+     0.53
+    ]
+   },
+   "correction": {
+    "chest": {
+     "features": [
+      "DW",
+      "bmi",
+      "male",
+      "fullness",
+      "merge"
+     ],
+     "intercept": 1.431500401867721,
+     "coef": [
+      -1.0040557228792593,
+      -0.008973633035686743,
+      0.003838193547324121,
+      0.5189152497821475,
+      0.0
+     ]
+    },
+    "waist": {
+     "features": [
+      "DW",
+      "bmi",
+      "male",
+      "fullness",
+      "merge"
+     ],
+     "intercept": 0.6637803008542732,
+     "coef": [
+      0.27551803301522365,
+      -0.011826172719143893,
+      0.008763064832157578,
+      0.3840441739907671,
+      0.0
+     ]
+    },
+    "hip": {
+     "features": [
+      "DW",
+      "bmi",
+      "male",
+      "fullness",
+      "merge"
+     ],
+     "intercept": 1.034641016403326,
+     "coef": [
+      -0.3144119045535337,
+      -0.010380734704528619,
+      -0.01955205121908901,
+      0.40800303133196386,
+      0.0
+     ]
+    }
+   },
+   "seed": 0,
+   "val_fraction": 0.25,
+   "fit_people": 18,
+   "search": {
+    "chest": {
+     "param": "chest_offset",
+     "options": [
+      0.0,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18
+     ],
+     "cv_mae_cm": [
+      2.032,
+      2.032,
+      2.032,
+      2.032,
+      2.032,
+      2.032,
+      2.032,
+      2.032,
+      2.032,
+      2.032
+     ],
+     "chosen": 0.0,
+     "at_edge": true
+    },
+    "waist": {
+     "param": "waist_band",
+     "options": [
+      [
+       0.3,
+       0.46
+      ],
+      [
+       0.3,
+       0.49
+      ],
+      [
+       0.3,
+       0.52
+      ],
+      [
+       0.3,
+       0.55
+      ],
+      [
+       0.33,
+       0.46
+      ],
+      [
+       0.33,
+       0.49
+      ],
+      [
+       0.33,
+       0.52
+      ],
+      [
+       0.33,
+       0.55
+      ],
+      [
+       0.36,
+       0.46
+      ],
+      [
+       0.36,
+       0.49
+      ],
+      [
+       0.36,
+       0.52
+      ],
+      [
+       0.36,
+       0.55
+      ],
+      [
+       0.39,
+       0.46
+      ],
+      [
+       0.39,
+       0.49
+      ],
+      [
+       0.39,
+       0.52
+      ],
+      [
+       0.39,
+       0.55
+      ],
+      [
+       0.42,
+       0.49
+      ],
+      [
+       0.42,
+       0.52
+      ],
+      [
+       0.42,
+       0.55
+      ],
+      [
+       0.3,
+       0.302
+      ],
+      [
+       0.32,
+       0.322
+      ],
+      [
+       0.34,
+       0.342
+      ],
+      [
+       0.36,
+       0.362
+      ],
+      [
+       0.38,
+       0.382
+      ],
+      [
+       0.4,
+       0.402
+      ],
+      [
+       0.42,
+       0.422
+      ],
+      [
+       0.44,
+       0.442
+      ],
+      [
+       0.46,
+       0.462
+      ],
+      [
+       0.48,
+       0.482
+      ],
+      [
+       0.5,
+       0.502
+      ],
+      [
+       0.52,
+       0.522
+      ],
+      [
+       0.54,
+       0.542
+      ],
+      [
+       0.56,
+       0.562
+      ],
+      [
+       0.58,
+       0.582
+      ],
+      [
+       0.6,
+       0.602
+      ],
+      [
+       0.62,
+       0.622
+      ],
+      [
+       0.64,
+       0.642
+      ]
+     ],
+     "cv_mae_cm": [
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291,
+      3.291
+     ],
+     "chosen": [
+      0.3,
+      0.46
+     ],
+     "at_edge": true
+    },
+    "hip": {
+     "param": "hip_band",
+     "options": [
+      [
+       0.47,
+       0.53
+      ],
+      [
+       0.47,
+       0.56
+      ],
+      [
+       0.47,
+       0.59
+      ],
+      [
+       0.47,
+       0.62
+      ],
+      [
+       0.47,
+       0.65
+      ],
+      [
+       0.5,
+       0.53
+      ],
+      [
+       0.5,
+       0.56
+      ],
+      [
+       0.5,
+       0.59
+      ],
+      [
+       0.5,
+       0.62
+      ],
+      [
+       0.5,
+       0.65
+      ],
+      [
+       0.53,
+       0.56
+      ],
+      [
+       0.53,
+       0.59
+      ],
+      [
+       0.53,
+       0.62
+      ],
+      [
+       0.53,
+       0.65
+      ],
+      [
+       0.56,
+       0.62
+      ],
+      [
+       0.56,
+       0.65
+      ],
+      [
+       0.3,
+       0.302
+      ],
+      [
+       0.32,
+       0.322
+      ],
+      [
+       0.34,
+       0.342
+      ],
+      [
+       0.36,
+       0.362
+      ],
+      [
+       0.38,
+       0.382
+      ],
+      [
+       0.4,
+       0.402
+      ],
+      [
+       0.42,
+       0.422
+      ],
+      [
+       0.44,
+       0.442
+      ],
+      [
+       0.46,
+       0.462
+      ],
+      [
+       0.48,
+       0.482
+      ],
+      [
+       0.5,
+       0.502
+      ],
+      [
+       0.52,
+       0.522
+      ],
+      [
+       0.54,
+       0.542
+      ],
+      [
+       0.56,
+       0.562
+      ],
+      [
+       0.58,
+       0.582
+      ],
+      [
+       0.6,
+       0.602
+      ],
+      [
+       0.62,
+       0.622
+      ],
+      [
+       0.64,
+       0.642
+      ]
+     ],
+     "cv_mae_cm": [
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268,
+      3.268
+     ],
+     "chosen": [
+      0.47,
+      0.53
+     ],
+     "at_edge": false
+    }
+   },
+   "e1_ellipse_only": {
+    "chest": {
+     "people": 18,
+     "MAE_cm": 42.28,
+     "pct_within_1.5cm": 0.0
+    },
+    "waist": {
+     "people": 18,
+     "MAE_cm": 41.92,
+     "pct_within_1.5cm": 0.0
+    },
+    "hip": {
+     "people": 18,
+     "MAE_cm": 42.56,
+     "pct_within_1.5cm": 0.0
+    }
+   },
+   "e2_corrected_vs_baseline": {
+    "chest": {
+     "geometry C_hat": {
+      "people": 18,
+      "MAE_cm": 2.03,
+      "pct_within_1.5cm": 44.4
+     },
+     "baseline h+w+sex": {
+      "people": 18,
+      "MAE_cm": 2.19,
+      "pct_within_1.5cm": 38.9
+     }
+    },
+    "waist": {
+     "geometry C_hat": {
+      "people": 18,
+      "MAE_cm": 3.29,
+      "pct_within_1.5cm": 22.2
+     },
+     "baseline h+w+sex": {
+      "people": 18,
+      "MAE_cm": 2.06,
+      "pct_within_1.5cm": 38.9
+     }
+    },
+    "hip": {
+     "geometry C_hat": {
+      "people": 18,
+      "MAE_cm": 3.27,
+      "pct_within_1.5cm": 16.7
+     },
+     "baseline h+w+sex": {
+      "people": 18,
+      "MAE_cm": 2.8,
+      "pct_within_1.5cm": 38.9
+     }
+    }
+   },
+   "scaler": {
+    "mean": [
+     48.09618928697374,
+     33.40001360575358,
+     129.05795517447842,
+     86.77938707140385,
+     0.6940704829066198,
+     0.5068004482865911,
+     1.0,
+     48.09618928697374,
+     33.40001360575358,
+     129.05795517447842,
+     87.14013145159362,
+     0.6940704829066198,
+     0.5068004482865911,
+     1.0,
+     48.09618928697374,
+     33.40001360575358,
+     129.05795517447842,
+     86.47100741870352,
+     0.6940704829066198,
+     0.5068004482865911,
+     1.0,
+     0.3394923588792012,
+     0.0,
+     252.0,
+     1.0
+    ],
+    "std": [
+     6.092048935803377,
+     4.375379967048275,
+     16.536011875090676,
+     4.356857008692668,
+     0.008809015935318324,
+     0.009685766022242725,
+     1e-06,
+     6.092048935803377,
+     4.375379967048275,
+     16.536011875090676,
+     4.939197350578452,
+     0.008809015935318324,
+     0.009685766022242725,
+     1e-06,
+     6.092048935803377,
+     4.375379967048275,
+     16.536011875090676,
+     4.659956732793557,
+     0.008809015935318324,
+     0.009685766022242725,
+     1e-06,
+     0.04749851957312004,
+     1e-06,
+     12.622731819174325,
+     1e-06
+    ],
+    "features": [
+     "chest_W",
+     "chest_D",
+     "chest_C0",
+     "chest_C_hat",
+     "chest_DW",
+     "chest_side_split",
+     "chest_merge",
+     "waist_W",
+     "waist_D",
+     "waist_C0",
+     "waist_C_hat",
+     "waist_DW",
+     "waist_side_split",
+     "waist_merge",
+     "hip_W",
+     "hip_D",
+     "hip_C0",
+     "hip_C_hat",
+     "hip_DW",
+     "hip_side_split",
+     "hip_merge",
+     "fullness",
+     "edge_soft",
+     "mask_px_height",
+     "geo_ok"
+    ]
+   },
+   "k_table": [
+    {
+     "sex": "female",
+     "bmi": "18.5-25",
+     "mean": 0.727,
+     "std": 0.062,
+     "size": 6,
+     "level": "chest"
+    },
+    {
+     "sex": "female",
+     "bmi": "25-30",
+     "mean": 0.675,
+     "std": 0.029,
+     "size": 8,
+     "level": "chest"
+    },
+    {
+     "sex": "female",
+     "bmi": "30-35",
+     "mean": 0.606,
+     "std": 0.029,
+     "size": 6,
+     "level": "chest"
+    },
+    {
+     "sex": "male",
+     "bmi": "18.5-25",
+     "mean": 0.725,
+     "std": 0.022,
+     "size": 6,
+     "level": "chest"
+    },
+    {
+     "sex": "male",
+     "bmi": "25-30",
+     "mean": 0.654,
+     "std": 0.017,
+     "size": 6,
+     "level": "chest"
+    },
+    {
+     "sex": "male",
+     "bmi": "30-35",
+     "mean": 0.596,
+     "std": 0.0,
+     "size": 2,
+     "level": "chest"
+    },
+    {
+     "sex": "male",
+     "bmi": "<18.5",
+     "mean": 0.804,
+     "std": 0.0,
+     "size": 2,
+     "level": "chest"
+    },
+    {
+     "sex": "female",
+     "bmi": "18.5-25",
+     "mean": 0.739,
+     "std": 0.066,
+     "size": 6,
+     "level": "waist"
+    },
+    {
+     "sex": "female",
+     "bmi": "25-30",
+     "mean": 0.654,
+     "std": 0.009,
+     "size": 8,
+     "level": "waist"
+    },
+    {
+     "sex": "female",
+     "bmi": "30-35",
+     "mean": 0.617,
+     "std": 0.014,
+     "size": 6,
+     "level": "waist"
+    },
+    {
+     "sex": "male",
+     "bmi": "18.5-25",
+     "mean": 0.72,
+     "std": 0.026,
+     "size": 6,
+     "level": "waist"
+    },
+    {
+     "sex": "male",
+     "bmi": "25-30",
+     "mean": 0.674,
+     "std": 0.011,
+     "size": 6,
+     "level": "waist"
+    },
+    {
+     "sex": "male",
+     "bmi": "30-35",
+     "mean": 0.579,
+     "std": 0.0,
+     "size": 2,
+     "level": "waist"
+    },
+    {
+     "sex": "male",
+     "bmi": "<18.5",
+     "mean": 0.843,
+     "std": 0.0,
+     "size": 2,
+     "level": "waist"
+    },
+    {
+     "sex": "female",
+     "bmi": "18.5-25",
+     "mean": 0.747,
+     "std": 0.057,
+     "size": 6,
+     "level": "hip"
+    },
+    {
+     "sex": "female",
+     "bmi": "25-30",
+     "mean": 0.673,
+     "std": 0.023,
+     "size": 8,
+     "level": "hip"
+    },
+    {
+     "sex": "female",
+     "bmi": "30-35",
+     "mean": 0.61,
+     "std": 0.014,
+     "size": 6,
+     "level": "hip"
+    },
+    {
+     "sex": "male",
+     "bmi": "18.5-25",
+     "mean": 0.711,
+     "std": 0.009,
+     "size": 6,
+     "level": "hip"
+    },
+    {
+     "sex": "male",
+     "bmi": "25-30",
+     "mean": 0.635,
+     "std": 0.026,
+     "size": 6,
+     "level": "hip"
+    },
+    {
+     "sex": "male",
+     "bmi": "30-35",
+     "mean": 0.594,
+     "std": 0.0,
+     "size": 2,
+     "level": "hip"
+    },
+    {
+     "sex": "male",
+     "bmi": "<18.5",
+     "mean": 0.79,
+     "std": 0.0,
+     "size": 2,
+     "level": "hip"
+    }
+   ],
+   "data_fingerprint": "608c0ab8033fad89"
+  },
+  "typical_weight": {
+   "female": {
+    "intercept": 45.82240728862601,
+    "slope": 0.16615550385081318,
+    "people": 10
+   },
+   "male": {
+    "intercept": 186.68378127192796,
+    "slope": -0.6639420013828432,
+    "people": 8
+   }
+  },
+  "bodym_side": null,
+  "expected_errors": {
+   "table": [
+    {
+     "index": "ankle",
+     "baseline_MAE_cm": 2.17,
+     "baseline_p90_cm": 3.53,
+     "baseline_pct_within_1.5cm": 33.33,
+     "photo_MAE_cm": 2.61,
+     "photo_p90_cm": 4.81,
+     "photo_pct_within_1.5cm": 33.33
+    },
+    {
+     "index": "arm-length",
+     "baseline_MAE_cm": 1.56,
+     "baseline_p90_cm": 2.41,
+     "baseline_pct_within_1.5cm": 50.0,
+     "photo_MAE_cm": 3.65,
+     "photo_p90_cm": 5.8,
+     "photo_pct_within_1.5cm": 16.67
+    },
+    {
+     "index": "bicep",
+     "baseline_MAE_cm": 1.4,
+     "baseline_p90_cm": 2.08,
+     "baseline_pct_within_1.5cm": 50.0,
+     "photo_MAE_cm": 3.13,
+     "photo_p90_cm": 7.1,
+     "photo_pct_within_1.5cm": 50.0
+    },
+    {
+     "index": "calf",
+     "baseline_MAE_cm": 1.44,
+     "baseline_p90_cm": 3.16,
+     "baseline_pct_within_1.5cm": 66.67,
+     "photo_MAE_cm": 2.38,
+     "photo_p90_cm": 4.44,
+     "photo_pct_within_1.5cm": 33.33
+    },
+    {
+     "index": "chest",
+     "baseline_MAE_cm": 2.17,
+     "baseline_p90_cm": 3.3,
+     "baseline_pct_within_1.5cm": 16.67,
+     "photo_MAE_cm": 2.18,
+     "photo_p90_cm": 5.09,
+     "photo_pct_within_1.5cm": 66.67
+    },
+    {
+     "index": "forearm",
+     "baseline_MAE_cm": 1.72,
+     "baseline_p90_cm": 3.36,
+     "baseline_pct_within_1.5cm": 50.0,
+     "photo_MAE_cm": 5.36,
+     "photo_p90_cm": 7.96,
+     "photo_pct_within_1.5cm": 0.0
+    },
+    {
+     "index": "height",
+     "baseline_MAE_cm": 1.22,
+     "baseline_p90_cm": 2.49,
+     "baseline_pct_within_1.5cm": 66.67,
+     "photo_MAE_cm": 2.29,
+     "photo_p90_cm": 5.04,
+     "photo_pct_within_1.5cm": 50.0
+    },
+    {
+     "index": "hip",
+     "baseline_MAE_cm": 2.72,
+     "baseline_p90_cm": 4.95,
+     "baseline_pct_within_1.5cm": 33.33,
+     "photo_MAE_cm": 4.92,
+     "photo_p90_cm": 8.61,
+     "photo_pct_within_1.5cm": 33.33
+    },
+    {
+     "index": "leg-length",
+     "baseline_MAE_cm": 2.48,
+     "baseline_p90_cm": 4.44,
+     "baseline_pct_within_1.5cm": 16.67,
+     "photo_MAE_cm": 5.38,
+     "photo_p90_cm": 8.8,
+     "photo_pct_within_1.5cm": 0.0
+    },
+    {
+     "index": "shoulder-breadth",
+     "baseline_MAE_cm": 1.8,
+     "baseline_p90_cm": 3.0,
+     "baseline_pct_within_1.5cm": 33.33,
+     "photo_MAE_cm": 4.24,
+     "photo_p90_cm": 9.06,
+     "photo_pct_within_1.5cm": 50.0
+    },
+    {
+     "index": "shoulder-to-crotch",
+     "baseline_MAE_cm": 1.65,
+     "baseline_p90_cm": 3.16,
+     "baseline_pct_within_1.5cm": 33.33,
+     "photo_MAE_cm": 4.9,
+     "photo_p90_cm": 6.63,
+     "photo_pct_within_1.5cm": 0.0
+    },
+    {
+     "index": "thigh",
+     "baseline_MAE_cm": 1.09,
+     "baseline_p90_cm": 1.99,
+     "baseline_pct_within_1.5cm": 66.67,
+     "photo_MAE_cm": 4.35,
+     "photo_p90_cm": 7.26,
+     "photo_pct_within_1.5cm": 16.67
+    },
+    {
+     "index": "waist",
+     "baseline_MAE_cm": 1.8,
+     "baseline_p90_cm": 3.56,
+     "baseline_pct_within_1.5cm": 50.0,
+     "photo_MAE_cm": 4.33,
+     "photo_p90_cm": 7.87,
+     "photo_pct_within_1.5cm": 16.67
+    },
+    {
+     "index": "wrist",
+     "baseline_MAE_cm": 1.73,
+     "baseline_p90_cm": 3.0,
+     "baseline_pct_within_1.5cm": 50.0,
+     "photo_MAE_cm": 4.72,
+     "photo_p90_cm": 6.85,
+     "photo_pct_within_1.5cm": 16.67
+    }
+   ],
+   "tolerance_view": [
+    {
+     "index": "ankle",
+     "within_1.5cm_pct": 33.3,
+     "within_2cm_pct": 50.0,
+     "within_3cm_pct": 50.0
+    },
+    {
+     "index": "arm-length",
+     "within_1.5cm_pct": 16.7,
+     "within_2cm_pct": 33.3,
+     "within_3cm_pct": 33.3
+    },
+    {
+     "index": "bicep",
+     "within_1.5cm_pct": 50.0,
+     "within_2cm_pct": 50.0,
+     "within_3cm_pct": 50.0
+    },
+    {
+     "index": "calf",
+     "within_1.5cm_pct": 33.3,
+     "within_2cm_pct": 50.0,
+     "within_3cm_pct": 83.3
+    },
+    {
+     "index": "chest",
+     "within_1.5cm_pct": 66.7,
+     "within_2cm_pct": 66.7,
+     "within_3cm_pct": 66.7
+    },
+    {
+     "index": "forearm",
+     "within_1.5cm_pct": 0.0,
+     "within_2cm_pct": 0.0,
+     "within_3cm_pct": 33.3
+    },
+    {
+     "index": "height",
+     "within_1.5cm_pct": 50.0,
+     "within_2cm_pct": 66.7,
+     "within_3cm_pct": 66.7
+    },
+    {
+     "index": "hip",
+     "within_1.5cm_pct": 33.3,
+     "within_2cm_pct": 33.3,
+     "within_3cm_pct": 33.3
+    },
+    {
+     "index": "leg-length",
+     "within_1.5cm_pct": 0.0,
+     "within_2cm_pct": 0.0,
+     "within_3cm_pct": 33.3
+    },
+    {
+     "index": "shoulder-breadth",
+     "within_1.5cm_pct": 50.0,
+     "within_2cm_pct": 50.0,
+     "within_3cm_pct": 50.0
+    },
+    {
+     "index": "shoulder-to-crotch",
+     "within_1.5cm_pct": 0.0,
+     "within_2cm_pct": 0.0,
+     "within_3cm_pct": 33.3
+    },
+    {
+     "index": "thigh",
+     "within_1.5cm_pct": 16.7,
+     "within_2cm_pct": 33.3,
+     "within_3cm_pct": 50.0
+    },
+    {
+     "index": "waist",
+     "within_1.5cm_pct": 16.7,
+     "within_2cm_pct": 16.7,
+     "within_3cm_pct": 50.0
+    },
+    {
+     "index": "wrist",
+     "within_1.5cm_pct": 16.7,
+     "within_2cm_pct": 16.7,
+     "within_3cm_pct": 16.7
+    }
+   ],
+   "retake": {
+    "threshold_cm": 13.285524529559389,
+    "flagged_share": 0.0,
+    "report": [
+     {
+      "index": "not flagged",
+      "people": 6.0,
+      "chest_MAE": 2.18,
+      "chest_pct": 66.7,
+      "waist_MAE": 4.33,
+      "waist_pct": 16.7,
+      "hip_MAE": 4.92,
+      "hip_pct": 33.3,
+      "all14_pct": 27.4
+     },
+     {
+      "index": "flagged: retake",
+      "people": 0.0,
+      "chest_MAE": null,
+      "chest_pct": null,
+      "waist_MAE": null,
+      "waist_pct": null,
+      "hip_MAE": null,
+      "hip_pct": null,
+      "all14_pct": null
+     }
+    ]
+   }
+  },
+  "ansur_formulas": {
+   "format": "anthro-ansur-formulas/1",
+   "catalogue": "anthropometrydc-measurements@807cd85",
+   "ansur_fingerprint": "8cf328fefeb32acd",
+   "noise_basis": "BodyM testB, per-person average error",
+   "noise_mae_cm": {
+    "chest": 2.42,
+    "waist": 2.4,
+    "shoulder-breadth": 0.7,
+    "thigh": 1.27,
+    "calf": 1.05,
+    "wrist": 0.53,
+    "hip": 1.99,
+    "leg-length": 1.41
+   },
+   "girth_basic": {
+    "chest": {
+     "female": {
+      "intercept": 8.258199228245331,
+      "coef": [
+       0.22657078574123496,
+       0.060703548375495284,
+       1.781379147625033
+      ]
+     },
+     "male": {
+      "intercept": 17.789093467816897,
+      "coef": [
+       0.19550067701264925,
+       0.1214189716366441,
+       1.5662293569248271
+      ]
+     }
+    },
+    "waist": {
+     "female": {
+      "intercept": 0.2702870376426887,
+      "coef": [
+       0.14747601927663828,
+       0.1652887665574453,
+       1.984803844953494
+      ]
+     },
+     "male": {
+      "intercept": 10.093733747558545,
+      "coef": [
+       0.08774636942979724,
+       0.25590781100093524,
+       1.68558430141147
+      ]
+     }
+    }
+   },
+   "formulas": {
+    "waist_girth": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 12.641789137000288,
+      "coef": [
+       0.26320636925169766,
+       0.24397670947573996,
+       2.2531260193395357,
+       0.19151625396873945,
+       -0.256807169571776,
+       -0.3931118201164845,
+       -0.963728680546671,
+       -0.8706519058200732,
+       0.2108036918776777
+      ],
+      "mae_cm": 3.49,
+      "pct_within": 28.2,
+      "range_cm": [
+       66.5,
+       111.50500000000007
+      ],
+      "definition_match": "same"
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 29.929089744912346,
+      "coef": [
+       0.15581585787285274,
+       0.3050560712228701,
+       1.700996299393072,
+       0.17656697171677338,
+       -0.7222232061436574,
+       -0.6147501554362049,
+       -0.5930513419776966,
+       -0.9880456055793221,
+       0.5294950709495451
+      ],
+      "mae_cm": 3.4,
+      "pct_within": 27.8,
+      "range_cm": [
+       72.481,
+       121.4
+      ],
+      "definition_match": "same"
+     }
+    },
+    "neck_girth": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 12.604474876382174,
+      "coef": [
+       0.09623649944779103,
+       0.048050958146225516,
+       0.47468192465346504,
+       0.006346249638751024,
+       -0.014254729892051865,
+       0.1099649026787225,
+       -0.10754934002664297,
+       -0.12428384050685373,
+       0.31066599310674853,
+       -0.03381109004424549
+      ],
+      "mae_cm": 1.03,
+      "pct_within": 75.0,
+      "range_cm": [
+       32.9,
+       42.3
+      ],
+      "definition_match": "same"
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 20.67781561877347,
+      "coef": [
+       0.06386921823789353,
+       0.07572989521514228,
+       0.5739571844364781,
+       -0.005723051617155458,
+       -0.016510789612207796,
+       0.1796337994937188,
+       -0.12951583213980236,
+       -0.15354258513454175,
+       0.25653126132207366,
+       -0.06379405671688126
+      ],
+      "mae_cm": 1.23,
+      "pct_within": 67.1,
+      "range_cm": [
+       38.081,
+       50.2
+      ],
+      "definition_match": "same"
+     }
+    },
+    "shoulder_length": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 4.78714731482107,
+      "coef": [
+       -0.036187991504378215,
+       0.0357729013123536,
+       -0.15431203116671233,
+       0.0016332002815911413,
+       9.922648093852067e-05,
+       0.41023274060601583,
+       0.032088221202123374,
+       -0.006877616550683278,
+       -0.017404602461926353,
+       -0.0043579039342254945
+      ],
+      "mae_cm": 0.64,
+      "pct_within": 93.1,
+      "range_cm": [
+       11.385,
+       16.015000000000008
+      ],
+      "definition_match": "same"
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": -1.5535638715761557,
+      "coef": [
+       -0.01413689705101703,
+       -0.007020450186319416,
+       -0.1517715983810655,
+       0.004151542420859117,
+       0.004394168903155099,
+       0.4360808271098836,
+       0.015487722645399096,
+       0.046735564369876824,
+       0.03481186788232702,
+       0.013955835802988993
+      ],
+      "mae_cm": 0.67,
+      "pct_within": 93.0,
+      "range_cm": [
+       12.5,
+       17.5
+      ],
+      "definition_match": "same"
+     }
+    },
+    "hip_girth": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist"
+      ],
+      "intercept": -8.760786536813853,
+      "coef": [
+       0.3394629067370088,
+       -0.09342464499245874,
+       1.0250475564692536,
+       -0.023044464812192265,
+       0.06082565904814015,
+       -0.13395379685613876,
+       0.7937025479918499,
+       -0.12375898812184936,
+       -0.42924365841136386
+      ],
+      "mae_cm": 1.99,
+      "pct_within": 45.1,
+      "range_cm": [
+       86.7,
+       120.63000000000001
+      ],
+      "definition_match": "same"
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist"
+      ],
+      "intercept": -5.255746612208455,
+      "coef": [
+       0.24432080970613387,
+       -0.04043554521458488,
+       0.7138071386605276,
+       -0.08367114704373411,
+       0.1489169492216233,
+       0.041269124712272946,
+       0.6928919370283009,
+       -0.0348024239659236,
+       -0.04656794081062674
+      ],
+      "mae_cm": 1.85,
+      "pct_within": 48.6,
+      "range_cm": [
+       86.181,
+       121.8
+      ],
+      "definition_match": "same"
+     }
+    },
+    "back_length": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 16.904041008998355,
+      "coef": [
+       0.1123959185041512,
+       0.06960039505507272,
+       -0.2683346051475333,
+       -0.047103116076879434,
+       0.2332926361101223,
+       -0.020343926029995293,
+       -0.07701859783212413,
+       0.09135947091656153,
+       -0.023059603705873212,
+       -0.03652725670703879
+      ],
+      "mae_cm": 1.57,
+      "pct_within": 56.0,
+      "range_cm": [
+       36.485,
+       49.415000000000006
+      ],
+      "definition_match": "same"
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 5.228407656210038,
+      "coef": [
+       0.23643370714671882,
+       -0.006495641728645703,
+       0.2599853296731,
+       -0.06749278961779186,
+       0.16068772056434,
+       -0.03703115638406881,
+       -0.185077485227035,
+       -0.012004210989110883,
+       -0.09319589932995082,
+       0.015877083129479153
+      ],
+      "mae_cm": 1.58,
+      "pct_within": 55.2,
+      "range_cm": [
+       41.5,
+       54.819
+      ],
+      "definition_match": "same"
+     }
+    },
+    "inseam": {
+     "female": {
+      "kind": "basic",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi"
+      ],
+      "intercept": -6.168134646392019,
+      "coef": [
+       0.49396659340426646,
+       0.07696433383273608,
+       -0.2953829077955127
+      ],
+      "mae_cm": 1.94,
+      "pct_within": 45.3,
+      "range_cm": [
+       62.885000000000005,
+       82.31500000000003
+      ],
+      "definition_match": "presumed"
+     },
+     "male": {
+      "kind": "basic",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi"
+      ],
+      "intercept": -16.343138936633693,
+      "coef": [
+       0.5562229384550123,
+       -0.013048252747750667,
+       -0.10557778992664635
+      ],
+      "mae_cm": 1.89,
+      "pct_within": 48.5,
+      "range_cm": [
+       67.7,
+       88.4
+      ],
+      "definition_match": "presumed"
+     }
+    },
+    "outseam": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": -14.038299039176081,
+      "coef": [
+       0.7667738772327924,
+       0.02612990246429707,
+       0.4538019631133806,
+       -0.035918474864312336,
+       -0.20435491692710495,
+       0.053665809419562845,
+       0.10317454949001405,
+       -0.2834910467132494,
+       -0.3547146916148148,
+       -0.03604276466790106
+      ],
+      "mae_cm": 1.61,
+      "pct_within": 53.3,
+      "range_cm": [
+       80.985,
+       103.215
+      ],
+      "definition_match": "presumed"
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": -16.360361820850386,
+      "coef": [
+       0.7053568142897996,
+       -0.009439499680985931,
+       0.11059663559674274,
+       0.06675666919957889,
+       -0.1790732896858578,
+       0.06637317065624113,
+       0.1661919085435244,
+       -0.14232405391636485,
+       -0.27902089260057994,
+       -0.04211268729252934
+      ],
+      "mae_cm": 1.65,
+      "pct_within": 52.6,
+      "range_cm": [
+       87.5,
+       110.89999999999999
+      ],
+      "definition_match": "presumed"
+     }
+    },
+    "waist_to_hip": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 4.806678275671052,
+      "coef": [
+       -0.0412479395599816,
+       0.05760602315193111,
+       -0.5896361688582161,
+       0.09395157368155702,
+       -0.21409203989265574,
+       0.07618264029829137,
+       -0.10446897843084298,
+       0.13947153385943858,
+       0.31911916430509396,
+       0.30085268476076293
+      ],
+      "mae_cm": 1.72,
+      "pct_within": 51.1,
+      "range_cm": [
+       8.084999999999996,
+       20.10000000000001
+      ],
+      "definition_match": "presumed"
+     },
+     "male": {
+      "kind": "basic",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi"
+      ],
+      "intercept": -7.6083243177014666,
+      "coef": [
+       0.15832293403241934,
+       -0.07068136003565445,
+       0.09789047150390275
+      ],
+      "mae_cm": 2.01,
+      "pct_within": 45.6,
+      "range_cm": [
+       10.300000000000008,
+       22.39999999999999
+      ],
+      "definition_match": "presumed"
+     }
+    },
+    "waist_to_knee": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": -16.145003757033308,
+      "coef": [
+       0.4468631462034844,
+       -0.07429860874547245,
+       0.26563223349481047,
+       0.028134446160844755,
+       -0.18847997199363561,
+       0.044149966583809465,
+       0.038920427899559434,
+       -0.08429537749505361,
+       -0.047996984330399374,
+       0.08016622932301762
+      ],
+      "mae_cm": 1.27,
+      "pct_within": 65.7,
+      "range_cm": [
+       46.36999999999999,
+       60.0
+      ],
+      "definition_match": "presumed"
+     }
+    },
+    "shoulder_to_knee": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": -11.346628612603794,
+      "coef": [
+       0.6320314468419611,
+       -0.09194824134460165,
+       0.22888927316043395,
+       0.06952434645966547,
+       -0.02146895611690902,
+       -0.24344776876948937,
+       -0.08618728063686107,
+       -0.013686934983332457,
+       -0.03939916602754752,
+       0.07845183715402965
+      ],
+      "mae_cm": 1.26,
+      "pct_within": 66.4,
+      "range_cm": [
+       80.085,
+       97.71500000000002
+      ],
+      "definition_match": "differs"
+     }
+    },
+    "front_length": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 3.2735096017906002,
+      "coef": [
+       0.15896809798216371,
+       -0.012501758218032623,
+       0.07078572902932304,
+       0.06675702492550012,
+       0.10463128595277461,
+       -0.05052707607505754,
+       -0.029492828684872394,
+       0.026018436940364903,
+       -0.04812016461602891,
+       -0.06361679518069054
+      ],
+      "mae_cm": 1.49,
+      "pct_within": 58.1,
+      "range_cm": [
+       30.4,
+       41.3
+      ],
+      "definition_match": "differs"
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist",
+       "hip"
+      ],
+      "intercept": 4.854178211351247,
+      "coef": [
+       0.12441292994067826,
+       0.016419690354364316,
+       -0.19536362859440656,
+       0.07459024815034916,
+       0.17148904981229815,
+       -0.10363340144784214,
+       -0.09345056456735176,
+       0.11182540851014887,
+       0.13095872864168875,
+       -0.044159198806239926
+      ],
+      "mae_cm": 1.78,
+      "pct_within": 50.2,
+      "range_cm": [
+       32.4,
+       45.919000000000004
+      ],
+      "definition_match": "differs"
+     }
+    }
+   },
+   "mix": {
+    "chest": {
+     "kept": false,
+     "intercept": -1.3763770026912425,
+     "coef": [
+      0.9718535761275973,
+      0.046024512748892854,
+      -0.39127096128167965
+     ],
+     "inputs": [
+      "photo",
+      "ansur",
+      "male"
+     ],
+     "validation": {
+      "photo_model": {
+       "mae_cm": 1.71,
+       "p90_cm": 3.33,
+       "pct_within": 54.5,
+       "pct_within_2": 66.8,
+       "pct_within_3": 85.6,
+       "people": 202
+      },
+      "mix": {
+       "mae_cm": 1.76,
+       "p90_cm": 3.64,
+       "pct_within": 57.9,
+       "pct_within_2": 64.9,
+       "pct_within_3": 86.1,
+       "people": 202
+      }
+     }
+    },
+    "waist": {
+     "kept": false,
+     "intercept": -0.5179040111690085,
+     "coef": [
+      0.9726838093177012,
+      0.03502672255701872,
+      -0.160501895664382
+     ],
+     "inputs": [
+      "photo",
+      "ansur",
+      "male"
+     ],
+     "validation": {
+      "photo_model": {
+       "mae_cm": 1.82,
+       "p90_cm": 4.06,
+       "pct_within": 55.9,
+       "pct_within_2": 69.3,
+       "pct_within_3": 79.7,
+       "people": 202
+      },
+      "mix": {
+       "mae_cm": 1.84,
+       "p90_cm": 4.22,
+       "pct_within": 55.0,
+       "pct_within_2": 69.3,
+       "pct_within_3": 78.2,
+       "people": 202
+      }
+     }
+    }
+   },
+   "black_fitted": {
+    "inseam": {
+     "female": {
+      "kind": "basic",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi"
+      ],
+      "intercept": -8.70259302115042,
+      "coef": [
+       0.5317527134671198,
+       0.040739232425003206,
+       -0.26412367966320843
+      ],
+      "mae_cm": 1.63,
+      "pct_within": 52.6,
+      "range_cm": [
+       62.885000000000005,
+       82.31500000000003
+      ],
+      "definition_match": "presumed",
+      "kept": true,
+      "general_on_black": {
+       "mae_cm": 2.34,
+       "p90_cm": 4.29,
+       "pct_within": 34.1,
+       "pct_within_2": 48.3,
+       "pct_within_3": 66.9,
+       "people": 656
+      },
+      "black_fitted_on_black": {
+       "mae_cm": 1.63,
+       "p90_cm": 3.49,
+       "pct_within": 52.6,
+       "pct_within_2": 68.9,
+       "pct_within_3": 86.9,
+       "people": 656
+      }
+     },
+     "male": {
+      "kind": "basic",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi"
+      ],
+      "intercept": -19.292210993292073,
+      "coef": [
+       0.5931059504598607,
+       -0.04952203314301404,
+       -0.028771897965623898
+      ],
+      "mae_cm": 1.83,
+      "pct_within": 50.2,
+      "range_cm": [
+       67.7,
+       88.4
+      ],
+      "definition_match": "presumed",
+      "kept": true,
+      "general_on_black": {
+       "mae_cm": 2.83,
+       "p90_cm": 5.43,
+       "pct_within": 30.5,
+       "pct_within_2": 39.4,
+       "pct_within_3": 58.1,
+       "people": 642
+      },
+      "black_fitted_on_black": {
+       "mae_cm": 1.83,
+       "p90_cm": 3.73,
+       "pct_within": 50.2,
+       "pct_within_2": 62.5,
+       "pct_within_3": 81.9,
+       "people": 642
+      }
+     }
+    },
+    "hip_girth": {
+     "female": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist"
+      ],
+      "intercept": 12.611572488950884,
+      "coef": [
+       0.21820951747116596,
+       0.06467717920645874,
+       0.8766526892029496,
+       -0.08474905018575847,
+       0.02266246872654055,
+       -0.05993946437354678,
+       0.8244917403646885,
+       -0.20961771461566245,
+       -0.5542871346346812
+      ],
+      "mae_cm": 2.07,
+      "pct_within": 43.1,
+      "range_cm": [
+       86.7,
+       120.63000000000001
+      ],
+      "definition_match": "same",
+      "kept": true,
+      "general_on_black": {
+       "mae_cm": 2.13,
+       "p90_cm": 4.26,
+       "pct_within": 41.9,
+       "pct_within_2": 54.0,
+       "pct_within_3": 73.3,
+       "people": 656
+      },
+      "black_fitted_on_black": {
+       "mae_cm": 2.07,
+       "p90_cm": 4.27,
+       "pct_within": 43.1,
+       "pct_within_2": 58.4,
+       "pct_within_3": 76.5,
+       "people": 656
+      }
+     },
+     "male": {
+      "kind": "extended",
+      "inputs": [
+       "height_cm",
+       "weight_kg",
+       "bmi",
+       "chest",
+       "waist",
+       "shoulder-breadth",
+       "thigh",
+       "calf",
+       "wrist"
+      ],
+      "intercept": 2.6222407847326537,
+      "coef": [
+       0.1923657714510744,
+       0.014062107250967654,
+       0.6027306501200353,
+       -0.06755537701531904,
+       0.12573888896217347,
+       0.057673694775557914,
+       0.7208344830193754,
+       -0.0974040101400506,
+       -0.0963821447599832
+      ],
+      "mae_cm": 2.0,
+      "pct_within": 43.8,
+      "range_cm": [
+       86.181,
+       121.8
+      ],
+      "definition_match": "same",
+      "kept": true,
+      "general_on_black": {
+       "mae_cm": 2.11,
+       "p90_cm": 4.29,
+       "pct_within": 41.4,
+       "pct_within_2": 53.9,
+       "pct_within_3": 75.1,
+       "people": 642
+      },
+      "black_fitted_on_black": {
+       "mae_cm": 2.0,
+       "p90_cm": 3.99,
+       "pct_within": 43.8,
+       "pct_within_2": 57.2,
+       "pct_within_3": 76.5,
+       "people": 642
+      }
+     }
+    }
+   },
+   "prefer_black_fitted": true,
+   "level_ratios": {
+    "knee_from_floor": 0.277
+   },
+   "leg_check": {
+    "bodym_median_ratio": 0.455,
+    "ansur_median_ratio": 0.4807,
+    "difference": 0.0257,
+    "tolerance": 0.02,
+    "passed": false
+   }
+  },
+  "routing": {
+   "height": [
+    "input",
+    "own_model",
+    "calibration",
+    "photo_model"
+   ],
+   "neck_girth": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ],
+   "shoulder_width": [
+    "own_model",
+    "calibration",
+    "photo_model"
+   ],
+   "shoulder_length": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ],
+   "bust_girth": [
+    "own_model",
+    "calibration",
+    "mix",
+    "photo_model"
+   ],
+   "underbust_girth": [
+    "own_model",
+    "calibration",
+    "geometry"
+   ],
+   "chest_girth": [
+    "own_model",
+    "calibration",
+    "mix",
+    "photo_model"
+   ],
+   "bust_point_distance": [
+    "own_model"
+   ],
+   "shoulder_to_bust_point": [
+    "own_model"
+   ],
+   "front_length": [
+    "own_model",
+    "calibration",
+    "ansur",
+    "geometry"
+   ],
+   "back_length": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ],
+   "waist_girth": [
+    "own_model",
+    "calibration",
+    "ansur",
+    "mix",
+    "photo_model"
+   ],
+   "high_hip_girth": [
+    "own_model",
+    "calibration",
+    "geometry"
+   ],
+   "hip_girth": [
+    "own_model",
+    "calibration",
+    "ansur",
+    "photo_model"
+   ],
+   "waist_to_hip": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ],
+   "arm_length": [
+    "own_model",
+    "calibration",
+    "photo_model"
+   ],
+   "upper_arm_girth": [
+    "own_model",
+    "calibration",
+    "photo_model"
+   ],
+   "wrist_girth": [
+    "own_model",
+    "calibration",
+    "photo_model"
+   ],
+   "inseam": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ],
+   "outseam": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ],
+   "thigh_girth": [
+    "own_model",
+    "calibration",
+    "photo_model"
+   ],
+   "knee_girth": [
+    "own_model",
+    "calibration",
+    "geometry"
+   ],
+   "calf_girth": [
+    "own_model",
+    "calibration",
+    "photo_model"
+   ],
+   "waist_to_knee": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ],
+   "shoulder_to_knee": [
+    "own_model",
+    "calibration",
+    "ansur"
+   ]
+  },
+  "catalogue": {
+   "height": {
+    "code": "height",
+    "label": "Height",
+    "how": "Barefoot, back to the wall. Steel tape from the floor; straight edge flat on the head.",
+    "type": "length",
+    "adult_range_cm": [
+     130,
+     210
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": true
+   },
+   "neck_girth": {
+    "code": "neck_girth",
+    "label": "Neck girth",
+    "how": "Around the base of the neck.",
+    "type": "girth",
+    "adult_range_cm": [
+     28,
+     55
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "shoulder_width": {
+    "code": "shoulder_width",
+    "label": "Shoulder width",
+    "how": "Shoulder point to shoulder point, across the back.",
+    "type": "length",
+    "adult_range_cm": [
+     30,
+     60
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "shoulder_length": {
+    "code": "shoulder_length",
+    "label": "Shoulder length",
+    "how": "Side of the neck to the shoulder point.",
+    "type": "length",
+    "adult_range_cm": [
+     9,
+     20
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "bust_girth": {
+    "code": "bust_girth",
+    "label": "Bust girth",
+    "how": "Around the fullest part of the bust, tape level.",
+    "type": "girth",
+    "adult_range_cm": [
+     65,
+     170
+    ],
+    "sexes": [
+     "female"
+    ],
+    "personal": true,
+    "taken_twice": true
+   },
+   "underbust_girth": {
+    "code": "underbust_girth",
+    "label": "Under-bust girth",
+    "how": "Around the ribcage just below the bust.",
+    "type": "girth",
+    "adult_range_cm": [
+     55,
+     150
+    ],
+    "sexes": [
+     "female"
+    ],
+    "personal": true,
+    "taken_twice": false
+   },
+   "chest_girth": {
+    "code": "chest_girth",
+    "label": "Chest girth",
+    "how": "Around the fullest part of the chest, under the arms.",
+    "type": "girth",
+    "adult_range_cm": [
+     70,
+     160
+    ],
+    "sexes": [
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": true
+   },
+   "bust_point_distance": {
+    "code": "bust_point_distance",
+    "label": "Bust point to bust point",
+    "how": "Straight across, from one bust point to the other.",
+    "type": "length",
+    "adult_range_cm": [
+     10,
+     30
+    ],
+    "sexes": [
+     "female"
+    ],
+    "personal": true,
+    "taken_twice": false
+   },
+   "shoulder_to_bust_point": {
+    "code": "shoulder_to_bust_point",
+    "label": "Shoulder to bust point",
+    "how": "From the side of the neck down to the bust point.",
+    "type": "length",
+    "adult_range_cm": [
+     18,
+     40
+    ],
+    "sexes": [
+     "female"
+    ],
+    "personal": true,
+    "taken_twice": false
+   },
+   "front_length": {
+    "code": "front_length",
+    "label": "Front length",
+    "how": "Side of the neck to the waist, at the front (over the bust for women).",
+    "type": "length",
+    "adult_range_cm": [
+     30,
+     60
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "back_length": {
+    "code": "back_length",
+    "label": "Back length",
+    "how": "From the neck bone at the back (nape) down to the waist.",
+    "type": "length",
+    "adult_range_cm": [
+     32,
+     55
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "waist_girth": {
+    "code": "waist_girth",
+    "label": "Waist girth",
+    "how": "Around the natural waist (the narrowest part).",
+    "type": "girth",
+    "adult_range_cm": [
+     50,
+     170
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": true
+   },
+   "high_hip_girth": {
+    "code": "high_hip_girth",
+    "label": "High hip girth",
+    "how": "Around the body about 10 cm below the waist.",
+    "type": "girth",
+    "adult_range_cm": [
+     60,
+     175
+    ],
+    "sexes": [
+     "female"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "hip_girth": {
+    "code": "hip_girth",
+    "label": "Hip girth",
+    "how": "Around the fullest part of the hips.",
+    "type": "girth",
+    "adult_range_cm": [
+     70,
+     180
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": true
+   },
+   "waist_to_hip": {
+    "code": "waist_to_hip",
+    "label": "Waist to hip",
+    "how": "At the side, from the waist down to the fullest part of the hip.",
+    "type": "length",
+    "adult_range_cm": [
+     12,
+     30
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "arm_length": {
+    "code": "arm_length",
+    "label": "Arm length",
+    "how": "Shoulder point to wrist bone, arm hanging relaxed.",
+    "type": "length",
+    "adult_range_cm": [
+     45,
+     80
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "upper_arm_girth": {
+    "code": "upper_arm_girth",
+    "label": "Upper arm girth",
+    "how": "Around the fullest part of the upper arm.",
+    "type": "girth",
+    "adult_range_cm": [
+     18,
+     60
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "wrist_girth": {
+    "code": "wrist_girth",
+    "label": "Wrist girth",
+    "how": "Around the wrist, just above the wrist bone.",
+    "type": "girth",
+    "adult_range_cm": [
+     12,
+     24
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "inseam": {
+    "code": "inseam",
+    "label": "Inseam",
+    "how": "From the crotch down the inside of the leg to the ankle bone.",
+    "type": "length",
+    "adult_range_cm": [
+     60,
+     100
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": true,
+    "taken_twice": false
+   },
+   "outseam": {
+    "code": "outseam",
+    "label": "Outseam",
+    "how": "From the waist down the side of the leg to the ankle bone.",
+    "type": "length",
+    "adult_range_cm": [
+     85,
+     125
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "thigh_girth": {
+    "code": "thigh_girth",
+    "label": "Thigh girth",
+    "how": "Around the fullest part of the thigh.",
+    "type": "girth",
+    "adult_range_cm": [
+     35,
+     95
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "knee_girth": {
+    "code": "knee_girth",
+    "label": "Knee girth",
+    "how": "Around the middle of the knee.",
+    "type": "girth",
+    "adult_range_cm": [
+     28,
+     55
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "calf_girth": {
+    "code": "calf_girth",
+    "label": "Calf girth",
+    "how": "Around the fullest part of the calf.",
+    "type": "girth",
+    "adult_range_cm": [
+     25,
+     60
+    ],
+    "sexes": [
+     "female",
+     "male"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "waist_to_knee": {
+    "code": "waist_to_knee",
+    "label": "Waist to knee",
+    "how": "From the waist down to the middle of the knee (skirt length).",
+    "type": "length",
+    "adult_range_cm": [
+     45,
+     75
+    ],
+    "sexes": [
+     "female"
+    ],
+    "personal": false,
+    "taken_twice": false
+   },
+   "shoulder_to_knee": {
+    "code": "shoulder_to_knee",
+    "label": "Shoulder to knee",
+    "how": "From the side of the neck at the shoulder down to the knee (dress length).",
+    "type": "length",
+    "adult_range_cm": [
+     80,
+     120
+    ],
+    "sexes": [
+     "female"
+    ],
+    "personal": false,
+    "taken_twice": false
+   }
+  },
+  "segmenter": {
+   "name": "test",
+   "output": "person probability",
+   "threshold": 0.5
+  }
+ },
+ "cases": [
+  {
+   "front": "front_ok",
+   "side": "side_right",
+   "person": {
+    "sex": "female",
+    "height_cm": 170.0,
+    "weight_kg": 65.0,
+    "age_range": "25-34"
+   },
+   "z": [
+    -0.5217679142951965,
+    0.1455855816602707,
+    0.6549205183982849,
+    -0.3521978557109833,
+    -0.09200657159090042,
+    0.4511629045009613,
+    0.4875928461551666,
+    -0.6789564490318298,
+    0.1391320675611496,
+    0.20675645768642426,
+    0.3068486452102661,
+    0.7564991116523743,
+    0.2429179698228836,
+    0.4293001890182495
+   ],
+   "doc": {
+    "schema": "anthro-output/1",
+    "catalogue": "anthropometrydc-measurements@807cd85",
+    "person": {
+     "sex": "female",
+     "age_range": "25-34",
+     "height_cm": 170.0,
+     "height_kind": "measured",
+     "weight_kg": 65.0,
+     "weight_kind": "stated",
+     "clothing": null
+    },
+    "retake": {
+     "flag": true,
+     "reasons": [
+      "the outline gave measurements far outside anything seen in training (often the head, feet or an arm missing from the outline, or something extra included): retake the photos",
+      "outline geometry and photo model disagree on chest by 74.9 cm (limit 13.3 cm): retake the photos",
+      "some measurements came out impossible and were withheld: retake the photos with the whole body in view, head to feet, and nothing covering the outline",
+      "the photos do not match the given height (more than 10 cm apart): check the typed height and retake with the whole body in view"
+     ]
+    },
+    "warnings": [
+     "the photo model's height (89.8 cm) is 80.2 cm from the tape height: check the typed height and that the photos show the whole body, camera level",
+     "neck girth: 56.2 cm is just outside the usual adult range 28-55 cm; check it with a tape",
+     "shoulder width withheld: the model gave 87.3 cm, outside the adult range 30-60 cm",
+     "shoulder length withheld: the model gave 33.9 cm, outside the adult range 9-20 cm",
+     "waist girth withheld: the model gave -59.9 cm, outside the adult range 50-170 cm",
+     "waist to hip withheld: the model gave 39.8 cm, outside the adult range 12-30 cm",
+     "arm length: 87.9 cm is just outside the usual adult range 45-80 cm; check it with a tape",
+     "upper arm girth withheld: the model gave 90.2 cm, outside the adult range 18-60 cm",
+     "wrist girth withheld: the model gave 89.1 cm, outside the adult range 12-24 cm",
+     "outseam withheld: the model gave 62.3 cm, outside the adult range 85-125 cm",
+     "calf girth withheld: the model gave 85.3 cm, outside the adult range 25-60 cm",
+     "shoulder to knee: 72.1 cm is just outside the usual adult range 80-120 cm; check it with a tape",
+     "under-bust girth: under-bust came out larger than bust. This can be a real body shape (for example a belly larger than the hips) or an outline error: check it with a tape",
+     "high hip girth: high hip came out outside the waist-to-hip range. This can be a real body shape (for example a belly larger than the hips) or an outline error: check it with a tape",
+     "inseam and hip use formulas fitted on the Black participants of a US Army survey (the closest group available for Ghanaian users); replaced once Ghanaian tape data exists",
+     "everyday clothing has not been tested: BodyM photos are of tight clothing",
+     "not yet validated on Ghanaian bodies: trained on BodyM (US adults)"
+    ],
+    "measurements": {
+     "height": {
+      "value_cm": 170.0,
+      "source": "input",
+      "quality": "measured",
+      "definition_match": "same",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "neck_girth": {
+      "value_cm": 56.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.03,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     },
+     "shoulder_width": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_length": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "bust_girth": {
+      "value_cm": 86.3,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 2.18,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "underbust_girth": {
+      "value_cm": 116.2,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_below_chest",
+       "order_check_failed"
+      ]
+     },
+     "bust_point_distance": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_to_bust_point": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "front_length": {
+      "value_cm": 31.7,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.49,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "back_length": {
+      "value_cm": 45.0,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.57,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "waist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "high_hip_girth": {
+      "value_cm": 99.7,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_between_waist_and_hip",
+       "order_check_failed"
+      ]
+     },
+     "hip_girth": {
+      "value_cm": 70.5,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 2.07,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants",
+       "outside_formula_range"
+      ]
+     },
+     "waist_to_hip": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "arm_length": {
+      "value_cm": 87.9,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 3.65,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "upper_arm_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "wrist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "inseam": {
+      "value_cm": 78.4,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.63,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants"
+      ]
+     },
+     "outseam": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "thigh_girth": {
+      "value_cm": 90.6,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 4.35,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "knee_girth": {
+      "value_cm": 53.9,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_knee_one_leg"
+      ]
+     },
+     "calf_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "waist_to_knee": {
+      "value_cm": 49.3,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.27,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "shoulder_to_knee": {
+      "value_cm": 72.1,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.26,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "front": "front_ok",
+   "side": "side_right",
+   "person": {
+    "sex": "male",
+    "height_cm": 182.5,
+    "weight_kg": null,
+    "height_kind": "stated"
+   },
+   "z": [
+    -0.4685790538787842,
+    0.22076638042926788,
+    0.8078948855400085,
+    -0.3337930738925934,
+    -0.09038866311311722,
+    0.5809352993965149,
+    0.565221905708313,
+    -0.7079198360443115,
+    0.1643541306257248,
+    0.13726668059825897,
+    0.43727564811706543,
+    0.862009584903717,
+    0.12869907915592194,
+    0.4968510568141937
+   ],
+   "doc": {
+    "schema": "anthro-output/1",
+    "catalogue": "anthropometrydc-measurements@807cd85",
+    "person": {
+     "sex": "male",
+     "age_range": null,
+     "height_cm": 182.5,
+     "height_kind": "stated",
+     "weight_kg": 65.5,
+     "weight_kind": "assumed",
+     "clothing": null
+    },
+    "retake": {
+     "flag": true,
+     "reasons": [
+      "the outline gave measurements far outside anything seen in training (often the head, feet or an arm missing from the outline, or something extra included): retake the photos",
+      "outline geometry and photo model disagree on chest by 73.9 cm (limit 13.3 cm): retake the photos",
+      "some measurements came out impossible and were withheld: retake the photos with the whole body in view, head to feet, and nothing covering the outline",
+      "the photos do not match the given height (more than 10 cm apart): check the typed height and retake with the whole body in view"
+     ]
+    },
+    "warnings": [
+     "weight not given: a typical weight for this height and sex was used (65.5 kg); girths may be off for anyone heavier or lighter than typical",
+     "the photo model's height (90.2 cm) was more than 2 cm from the stated height; reported as 180.5 cm (held within 2 cm)",
+     "neck girth: 55.0 cm is just outside the usual adult range 28-55 cm; check it with a tape",
+     "shoulder width withheld: the model gave 87.0 cm, outside the adult range 30-60 cm",
+     "shoulder length withheld: the model gave 40.8 cm, outside the adult range 9-20 cm",
+     "waist girth withheld: the model gave -87.1 cm, outside the adult range 50-170 cm",
+     "arm length: 88.3 cm is just outside the usual adult range 45-80 cm; check it with a tape",
+     "upper arm girth withheld: the model gave 90.9 cm, outside the adult range 18-60 cm",
+     "wrist girth withheld: the model gave 89.4 cm, outside the adult range 12-24 cm",
+     "outseam: 84.3 cm is just outside the usual adult range 85-125 cm; check it with a tape",
+     "knee girth: 57.9 cm is just outside the usual adult range 28-55 cm; check it with a tape",
+     "calf girth withheld: the model gave 85.4 cm, outside the adult range 25-60 cm",
+     "inseam and hip use formulas fitted on the Black participants of a US Army survey (the closest group available for Ghanaian users); replaced once Ghanaian tape data exists",
+     "everyday clothing has not been tested: BodyM photos are of tight clothing",
+     "not yet validated on Ghanaian bodies: trained on BodyM (US adults)"
+    ],
+    "measurements": {
+     "height": {
+      "value_cm": 180.5,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "same",
+      "expected_error_cm": 2.29,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": [
+       "weight_assumed",
+       "held_within_2cm_of_stated"
+      ]
+     },
+     "neck_girth": {
+      "value_cm": 55.0,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.23,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "weight_assumed",
+       "outside_formula_range"
+      ]
+     },
+     "shoulder_width": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_length": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "chest_girth": {
+      "value_cm": 86.4,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 2.18,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": [
+       "weight_assumed"
+      ]
+     },
+     "front_length": {
+      "value_cm": 46.4,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.78,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "weight_assumed",
+       "outside_formula_range"
+      ]
+     },
+     "back_length": {
+      "value_cm": 33.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.58,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "weight_assumed",
+       "outside_formula_range"
+      ]
+     },
+     "waist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "hip_girth": {
+      "value_cm": 109.5,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 2.0,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "weight_assumed",
+       "fitted_on_ansur_black_participants"
+      ]
+     },
+     "waist_to_hip": {
+      "value_cm": 18.6,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 2.01,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "weight_assumed"
+      ]
+     },
+     "arm_length": {
+      "value_cm": 88.3,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 3.65,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": [
+       "weight_assumed"
+      ]
+     },
+     "upper_arm_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "wrist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "inseam": {
+      "value_cm": 85.1,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.83,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "weight_assumed",
+       "fitted_on_ansur_black_participants"
+      ]
+     },
+     "outseam": {
+      "value_cm": 84.3,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.65,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "weight_assumed",
+       "outside_formula_range"
+      ]
+     },
+     "thigh_girth": {
+      "value_cm": 91.1,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 4.35,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": [
+       "weight_assumed"
+      ]
+     },
+     "knee_girth": {
+      "value_cm": 57.9,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "weight_assumed",
+       "outline_knee_one_leg"
+      ]
+     },
+     "calf_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "front": "front_ok",
+   "side": "side_left",
+   "person": {
+    "sex": "female",
+    "height_cm": 158.0,
+    "weight_kg": 110.0,
+    "clothing": "tight"
+   },
+   "z": [
+    -0.5162419676780701,
+    0.284213662147522,
+    0.238782599568367,
+    -0.7637174129486084,
+    -0.34460920095443726,
+    -0.05561105161905289,
+    0.5669457912445068,
+    -0.8616536855697632,
+    0.1648896038532257,
+    0.489469438791275,
+    -0.29414087533950806,
+    0.45621031522750854,
+    0.40627169609069824,
+    0.6078677773475647
+   ],
+   "doc": {
+    "schema": "anthro-output/1",
+    "catalogue": "anthropometrydc-measurements@807cd85",
+    "person": {
+     "sex": "female",
+     "age_range": null,
+     "height_cm": 158.0,
+     "height_kind": "measured",
+     "weight_kg": 110.0,
+     "weight_kind": "stated",
+     "clothing": "tight"
+    },
+    "retake": {
+     "flag": true,
+     "reasons": [
+      "the outline gave measurements far outside anything seen in training (often the head, feet or an arm missing from the outline, or something extra included): retake the photos",
+      "outline geometry and photo model disagree on chest by 75.7 cm (limit 13.3 cm): retake the photos",
+      "some measurements came out impossible and were withheld: retake the photos with the whole body in view, head to feet, and nothing covering the outline",
+      "the photos do not match the given height (more than 10 cm apart): check the typed height and retake with the whole body in view"
+     ]
+    },
+    "warnings": [
+     "BMI 35 or more: the model is less accurate for this group (docs/RESULTS.md)",
+     "the photo model's height (90.3 cm) is 67.7 cm from the tape height: check the typed height and that the photos show the whole body, camera level",
+     "neck girth: 68.4 cm is just outside the usual adult range 28-55 cm; check it with a tape",
+     "shoulder width withheld: the model gave 88.8 cm, outside the adult range 30-60 cm",
+     "shoulder length withheld: the model gave 33.1 cm, outside the adult range 9-20 cm",
+     "waist girth withheld: the model gave -2.4 cm, outside the adult range 50-170 cm",
+     "arm length: 88.6 cm is just outside the usual adult range 45-80 cm; check it with a tape",
+     "upper arm girth withheld: the model gave 88.3 cm, outside the adult range 18-60 cm",
+     "wrist girth withheld: the model gave 90.1 cm, outside the adult range 12-24 cm",
+     "outseam: 64.2 cm is just outside the usual adult range 85-125 cm; check it with a tape",
+     "calf girth withheld: the model gave 83.0 cm, outside the adult range 25-60 cm",
+     "shoulder to knee: 64.9 cm is just outside the usual adult range 80-120 cm; check it with a tape",
+     "under-bust girth: under-bust came out larger than bust. This can be a real body shape (for example a belly larger than the hips) or an outline error: check it with a tape",
+     "inseam and hip use formulas fitted on the Black participants of a US Army survey (the closest group available for Ghanaian users); replaced once Ghanaian tape data exists",
+     "everyday clothing has not been tested: BodyM photos are of tight clothing",
+     "not yet validated on Ghanaian bodies: trained on BodyM (US adults)"
+    ],
+    "measurements": {
+     "height": {
+      "value_cm": 158.0,
+      "source": "input",
+      "quality": "measured",
+      "definition_match": "same",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "neck_girth": {
+      "value_cm": 68.4,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.03,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     },
+     "shoulder_width": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_length": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "bust_girth": {
+      "value_cm": 85.2,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 2.18,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "underbust_girth": {
+      "value_cm": 101.0,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_below_chest",
+       "order_check_failed"
+      ]
+     },
+     "bust_point_distance": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_to_bust_point": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "front_length": {
+      "value_cm": 30.7,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.49,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "back_length": {
+      "value_cm": 41.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.57,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "waist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "high_hip_girth": {
+      "value_cm": 75.8,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_between_waist_and_hip"
+      ]
+     },
+     "hip_girth": {
+      "value_cm": 88.4,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 2.07,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants"
+      ]
+     },
+     "waist_to_hip": {
+      "value_cm": 29.8,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.72,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     },
+     "arm_length": {
+      "value_cm": 88.6,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 3.65,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "upper_arm_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "wrist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "inseam": {
+      "value_cm": 68.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.63,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants"
+      ]
+     },
+     "outseam": {
+      "value_cm": 64.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.61,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     },
+     "thigh_girth": {
+      "value_cm": 89.0,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 4.35,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "knee_girth": {
+      "value_cm": 50.1,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_knee_one_leg"
+      ]
+     },
+     "calf_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "waist_to_knee": {
+      "value_cm": 46.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.27,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     },
+     "shoulder_to_knee": {
+      "value_cm": 64.9,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.26,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "front": "front_ok",
+   "side": "side_left",
+   "person": {
+    "sex": "male",
+    "height_cm": 199.0,
+    "weight_kg": 190.0
+   },
+   "z": [
+    0.010406024754047394,
+    1.3898661136627197,
+    0.1755276322364807,
+    -0.28579041361808777,
+    0.3534429371356964,
+    0.6643911004066467,
+    0.6936566829681396,
+    -3.9090161323547363,
+    0.12890207767486572,
+    0.3855065107345581,
+    -1.3183647394180298,
+    -0.34131693840026855,
+    -1.1363105773925781,
+    0.3427794575691223
+   ],
+   "doc": {
+    "schema": "anthro-output/1",
+    "catalogue": "anthropometrydc-measurements@807cd85",
+    "person": {
+     "sex": "male",
+     "age_range": null,
+     "height_cm": 199.0,
+     "height_kind": "measured",
+     "weight_kg": 190.0,
+     "weight_kind": "stated",
+     "clothing": null
+    },
+    "retake": {
+     "flag": true,
+     "reasons": [
+      "the outline gave measurements far outside anything seen in training (often the head, feet or an arm missing from the outline, or something extra included): retake the photos",
+      "outline geometry and photo model disagree on chest by 79.0 cm (limit 13.3 cm): retake the photos",
+      "some measurements came out impossible and were withheld: retake the photos with the whole body in view, head to feet, and nothing covering the outline",
+      "the photos do not match the given height (more than 10 cm apart): check the typed height and retake with the whole body in view"
+     ]
+    },
+    "warnings": [
+     "height is outside the training range: treat results with caution",
+     "weight is outside the training range: treat results with caution",
+     "BMI 35 or more: the model is less accurate for this group (docs/RESULTS.md)",
+     "the photo model's height (91.0 cm) is 108.0 cm from the tape height: check the typed height and that the photos show the whole body, camera level",
+     "neck girth withheld: the model gave 83.8 cm, outside the adult range 28-55 cm",
+     "shoulder width withheld: the model gave 88.3 cm, outside the adult range 30-60 cm",
+     "shoulder length withheld: the model gave 35.5 cm, outside the adult range 9-20 cm",
+     "waist girth withheld: the model gave -4.3 cm, outside the adult range 50-170 cm",
+     "arm length: 94.3 cm is just outside the usual adult range 45-80 cm; check it with a tape",
+     "upper arm girth withheld: the model gave 88.0 cm, outside the adult range 18-60 cm",
+     "wrist girth withheld: the model gave 88.6 cm, outside the adult range 12-24 cm",
+     "knee girth: 63.1 cm is just outside the usual adult range 28-55 cm; check it with a tape",
+     "calf girth withheld: the model gave 85.6 cm, outside the adult range 25-60 cm",
+     "inseam and hip use formulas fitted on the Black participants of a US Army survey (the closest group available for Ghanaian users); replaced once Ghanaian tape data exists",
+     "everyday clothing has not been tested: BodyM photos are of tight clothing",
+     "not yet validated on Ghanaian bodies: trained on BodyM (US adults)"
+    ],
+    "measurements": {
+     "height": {
+      "value_cm": 199.0,
+      "source": "input",
+      "quality": "measured",
+      "definition_match": "same",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "neck_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_width": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_length": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "chest_girth": {
+      "value_cm": 88.4,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 2.18,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "front_length": {
+      "value_cm": 45.1,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.78,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "back_length": {
+      "value_cm": 43.3,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.58,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "waist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "hip_girth": {
+      "value_cm": 126.1,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 2.0,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants",
+       "outside_formula_range"
+      ]
+     },
+     "waist_to_hip": {
+      "value_cm": 15.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 2.01,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "arm_length": {
+      "value_cm": 94.3,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 3.65,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "upper_arm_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "wrist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "inseam": {
+      "value_cm": 87.9,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.83,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants"
+      ]
+     },
+     "outseam": {
+      "value_cm": 99.3,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.65,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "thigh_girth": {
+      "value_cm": 84.9,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 4.35,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "knee_girth": {
+      "value_cm": 63.1,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_knee_one_leg"
+      ]
+     },
+     "calf_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "front": "front_hole",
+   "side": "side_left",
+   "person": {
+    "sex": "female",
+    "height_cm": 170.0,
+    "weight_kg": 65.0
+   },
+   "z": [
+    -0.5222763419151306,
+    0.14594276249408722,
+    0.655180811882019,
+    -0.352743536233902,
+    -0.0922098234295845,
+    0.45092353224754333,
+    0.4869134724140167,
+    -0.6792090535163879,
+    0.1394995003938675,
+    0.2068379670381546,
+    0.3067256212234497,
+    0.7562947273254395,
+    0.24305318295955658,
+    0.4298868477344513
+   ],
+   "doc": {
+    "schema": "anthro-output/1",
+    "catalogue": "anthropometrydc-measurements@807cd85",
+    "person": {
+     "sex": "female",
+     "age_range": null,
+     "height_cm": 170.0,
+     "height_kind": "measured",
+     "weight_kg": 65.0,
+     "weight_kind": "stated",
+     "clothing": null
+    },
+    "retake": {
+     "flag": true,
+     "reasons": [
+      "the outline gave measurements far outside anything seen in training (often the head, feet or an arm missing from the outline, or something extra included): retake the photos",
+      "outline geometry and photo model disagree on chest by 74.9 cm (limit 13.3 cm): retake the photos",
+      "some measurements came out impossible and were withheld: retake the photos with the whole body in view, head to feet, and nothing covering the outline",
+      "the photos do not match the given height (more than 10 cm apart): check the typed height and retake with the whole body in view"
+     ]
+    },
+    "warnings": [
+     "the photo model's height (89.8 cm) is 80.2 cm from the tape height: check the typed height and that the photos show the whole body, camera level",
+     "neck girth: 56.2 cm is just outside the usual adult range 28-55 cm; check it with a tape",
+     "shoulder width withheld: the model gave 87.3 cm, outside the adult range 30-60 cm",
+     "shoulder length withheld: the model gave 33.9 cm, outside the adult range 9-20 cm",
+     "waist girth withheld: the model gave -59.9 cm, outside the adult range 50-170 cm",
+     "waist to hip withheld: the model gave 39.8 cm, outside the adult range 12-30 cm",
+     "arm length: 87.9 cm is just outside the usual adult range 45-80 cm; check it with a tape",
+     "upper arm girth withheld: the model gave 90.2 cm, outside the adult range 18-60 cm",
+     "wrist girth withheld: the model gave 89.1 cm, outside the adult range 12-24 cm",
+     "outseam withheld: the model gave 62.3 cm, outside the adult range 85-125 cm",
+     "calf girth withheld: the model gave 85.3 cm, outside the adult range 25-60 cm",
+     "shoulder to knee: 72.1 cm is just outside the usual adult range 80-120 cm; check it with a tape",
+     "under-bust girth: under-bust came out larger than bust. This can be a real body shape (for example a belly larger than the hips) or an outline error: check it with a tape",
+     "high hip girth: high hip came out outside the waist-to-hip range. This can be a real body shape (for example a belly larger than the hips) or an outline error: check it with a tape",
+     "inseam and hip use formulas fitted on the Black participants of a US Army survey (the closest group available for Ghanaian users); replaced once Ghanaian tape data exists",
+     "everyday clothing has not been tested: BodyM photos are of tight clothing",
+     "not yet validated on Ghanaian bodies: trained on BodyM (US adults)"
+    ],
+    "measurements": {
+     "height": {
+      "value_cm": 170.0,
+      "source": "input",
+      "quality": "measured",
+      "definition_match": "same",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "neck_girth": {
+      "value_cm": 56.2,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.03,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     },
+     "shoulder_width": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_length": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "bust_girth": {
+      "value_cm": 86.3,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 2.18,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "underbust_girth": {
+      "value_cm": 116.2,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_below_chest",
+       "order_check_failed"
+      ]
+     },
+     "bust_point_distance": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "shoulder_to_bust_point": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "front_length": {
+      "value_cm": 31.7,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.49,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "back_length": {
+      "value_cm": 45.0,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 1.57,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "waist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "high_hip_girth": {
+      "value_cm": 99.7,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_between_waist_and_hip",
+       "order_check_failed"
+      ]
+     },
+     "hip_girth": {
+      "value_cm": 70.5,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "same",
+      "expected_error_cm": 2.07,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants",
+       "outside_formula_range"
+      ]
+     },
+     "waist_to_hip": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "arm_length": {
+      "value_cm": 87.9,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 3.65,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "upper_arm_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "wrist_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "inseam": {
+      "value_cm": 78.4,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.63,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "fitted_on_ansur_black_participants"
+      ]
+     },
+     "outseam": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "thigh_girth": {
+      "value_cm": 90.6,
+      "source": "photo_model",
+      "quality": "measured",
+      "definition_match": "presumed",
+      "expected_error_cm": 4.35,
+      "error_basis": "BodyM testB, per-person average error",
+      "flags": []
+     },
+     "knee_girth": {
+      "value_cm": 53.9,
+      "source": "geometry",
+      "quality": "rough",
+      "definition_match": "presumed",
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": [
+       "outline_knee_one_leg"
+      ]
+     },
+     "calf_girth": {
+      "value_cm": null,
+      "source": null,
+      "quality": "not_available",
+      "definition_match": null,
+      "expected_error_cm": null,
+      "error_basis": null,
+      "flags": []
+     },
+     "waist_to_knee": {
+      "value_cm": 49.3,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "presumed",
+      "expected_error_cm": 1.27,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": []
+     },
+     "shoulder_to_knee": {
+      "value_cm": 72.1,
+      "source": "ansur",
+      "quality": "derived",
+      "definition_match": "differs",
+      "expected_error_cm": 1.26,
+      "error_basis": "ANSUR II held-out (5 folds by person), photo-model-sized input noise",
+      "flags": [
+       "outside_formula_range"
+      ]
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "front": "front_ok",
+   "side": "side_right",
+   "person": {
+    "sex": "female",
+    "height_cm": 170.0,
+    "weight_kg": 65.0,
+    "age_range": "13-14"
+   },
+   "z": null,
+   "doc": null,
+   "error": "age range 13-14: this model is for adults only (18+); it was trained on adults and has not been tested on children"
+  },
+  {
+   "front": "front_ok",
+   "side": "side_right",
+   "person": {
+    "sex": "female",
+    "height_cm": 250.0,
+    "weight_kg": 10.0
+   },
+   "z": null,
+   "doc": null,
+   "error": "height 250.0 cm is outside 100-230 cm; weight 10.0 kg is outside 20-250 kg"
+  },
+  {
+   "front": "front_ok",
+   "side": "side_right",
+   "person": {
+    "sex": "other",
+    "height_cm": 170.0,
+    "weight_kg": 65.0
+   },
+   "z": null,
+   "doc": null,
+   "error": "sex must be 'female' or 'male', not 'other'"
+  },
+  {
+   "front": "front_ok",
+   "side": "side_right",
+   "person": {
+    "sex": "female",
+    "height_cm": 170.0,
+    "weight_kg": 65.0,
+    "age_range": "adult"
+   },
+   "z": null,
+   "doc": null,
+   "error": "unknown age range 'adult'; expected one of 18-24, 25-34, 35-44, 45-54, 55-64, 65+"
+  }
+ ]
+}
