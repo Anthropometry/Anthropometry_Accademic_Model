@@ -156,6 +156,7 @@ export function measurePair(frontRaw, sideRaw, h, w, heightCm) {
     // stored as float32 in Python's one-row cache (single_cache)
     mask_px_height: Math.fround(f.bottom - f.top + 1),
     sil_volume_l: Math.fround(vol / 1000),
+    sil_volume_l_raw: vol / 1000,            // float64, as geometry_rough reads it straight from the profile
     edge_soft: Math.fround(edgeSoftness(frontRaw)),
   };
 }

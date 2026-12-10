@@ -238,14 +238,92 @@ def model_cases(ckpt, onnx_path=None, out_file=None) -> list[dict]:
     return out
 
 
+# ---------------------------------------------- stage 3: from the network output to the document (fake model)
+
+F, M = "female", "male"
+PREDICT_PEOPLE = [
+    ("front_ok", "side_right", {"sex": F, "height_cm": 170.0, "weight_kg": 65.0, "age_range": "25-34"}),
+    ("front_ok", "side_right", {"sex": M, "height_cm": 182.5, "weight_kg": None, "height_kind": "stated"}),
+    ("front_ok", "side_left", {"sex": F, "height_cm": 158.0, "weight_kg": 110.0, "clothing": "tight"}),
+    ("front_ok", "side_left", {"sex": M, "height_cm": 199.0, "weight_kg": 190.0}),
+    ("front_hole", "side_left", {"sex": F, "height_cm": 170.0, "weight_kg": 65.0}),
+    ("front_ok", "side_right", {"sex": F, "height_cm": 170.0, "weight_kg": 65.0, "age_range": "13-14"}),
+    ("front_ok", "side_right", {"sex": F, "height_cm": 250.0, "weight_kg": 10.0}),
+    ("front_ok", "side_right", {"sex": "other", "height_cm": 170.0, "weight_kg": 65.0}),
+    ("front_ok", "side_right", {"sex": F, "height_cm": 170.0, "weight_kg": 65.0, "age_range": "adult"}),
+]
+
+
+def predict_cases(out_file) -> dict:
+    """A small model trained on fake data (tests/conftest.make_hybrid_run): its model_config.json, the network
+    output for each case and the document Python's `predict` makes. The phone code, given the same output,
+    must make the same document. Fake data and fake weights only: safe to commit (D-014)."""
+    import sys
+    import tempfile
+
+    import torch
+    from PIL import Image
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+    from conftest import make_hybrid_run
+
+    from anthro import export_onnx, predict, suppliers
+    from anthro.model import forward
+    cases = {c["name"]: c for c in json.loads((OUT / "cases.json").read_text())}
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        run = make_hybrid_run(Path(tmp) / "run")
+        net, cfg, xs, ys, ck = checkpoint_load(run["ckpt"])
+        tw = predict._tw_fit(ck, run["data"])
+        ck.setdefault("extra", {})["typical_weight"] = tw
+        report = predict.load_report(run["ckpt"], None)
+        config = export_onnx.model_config(ck, report, predict.load_ansur(None), suppliers.load_routing(None),
+                                          "test")
+        for f, s, who in PREDICT_PEOPLE:
+            paths = []
+            for name in (f, s):
+                c = cases[name]
+                p = np.frombuffer(gzip.decompress((OUT / c["prob"]).read_bytes()), np.float32)
+                path = Path(tmp) / f"{name}.png"
+                Image.fromarray(_silhouette(p.reshape(c["h"], c["w"]), c["view"], c["bodym_side"], None).mask
+                                ).save(path)
+                paths.append(path)
+            kw = {"weight_kg": who.get("weight_kg"), "age_range": who.get("age_range"),
+                  "height_kind": who.get("height_kind", "measured"), "clothing": who.get("clothing")}
+            row = {"front": f, "side": s, "person": who, "z": None, "doc": None, "error": None}
+            try:
+                person, _ = predict._person(who["sex"], kw["age_range"], who["height_cm"], kw["weight_kg"],
+                                            kw["height_kind"], kw["clothing"], tw)
+                x, g, _, _ = predict.model_inputs(cfg, xs, ck, paths[0], paths[1], person)
+                with torch.no_grad():
+                    row["z"] = [float(v) for v in forward(net, x, g).numpy()[0]]
+                doc = predict.predict(paths[0], paths[1], who["height_cm"], who["sex"], run["ckpt"],
+                                      data_root=run["data"], **kw)
+                row["doc"] = {k: v for k, v in doc.items() if k not in ("created_at", "model_version")}
+            except predict.PredictError as e:
+                row["error"] = str(e)
+            out.append(row)
+    doc = {"config": config, "cases": out}
+    Path(out_file).write_text(json.dumps(export_onnx.strict_json(doc), indent=1, allow_nan=False) + "\n")
+    return doc
+
+
+def checkpoint_load(ckpt):
+    from anthro import checkpoint
+    return checkpoint.load(ckpt, "cpu")
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", help="trained model: also write the stage 2/3 cases")
     ap.add_argument("--onnx", help="the ONNX file to check as well (e.g. bodym_r4.fp16.onnx)")
     ap.add_argument("--out", default=str(OUT / "model_cases.json"))
+    ap.add_argument("--stage3", action="store_true", help="write predict_cases.json (fake model, CPU)")
     a = ap.parse_args()
-    if a.ckpt:
+    if a.stage3:
+        print(len(predict_cases(OUT / "predict_cases.json")["cases"]), "predict cases written")
+    elif a.ckpt:
         print(len(model_cases(a.ckpt, a.onnx, a.out)), "model cases written to", a.out)
     else:
         main()

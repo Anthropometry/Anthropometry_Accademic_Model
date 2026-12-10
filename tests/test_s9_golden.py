@@ -45,3 +45,18 @@ def test_outline_feature_cases_are_current():
     fresh = g.geometry_cases()
     committed = json.loads((GOLDEN / "geometry_cases.json").read_text())
     assert _close(fresh, committed), "geometry cases are stale: run python scripts/make_golden_s9.py"
+
+
+def test_stage3_documents_are_valid_strict_json():
+    """predict_cases.json (stage 3): browsers must parse it, and every document Python made is valid."""
+    from anthro import output
+    text = (GOLDEN / "predict_cases.json").read_text()
+    assert "NaN" not in text and "Infinity" not in text
+    doc = json.loads(text)
+    assert doc["config"]["network"]["n_geo"] == 25
+    refused = [c for c in doc["cases"] if c["error"]]
+    assert refused and all(c["doc"] is None for c in refused)
+    for c in doc["cases"]:
+        if c["doc"]:
+            full = {**c["doc"], "created_at": "2026-12-10T09:00:00Z", "model_version": "test"}
+            assert output.validate(full) == [], c["person"]

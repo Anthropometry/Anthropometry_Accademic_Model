@@ -3,10 +3,15 @@
 Everything the Stitch Connect team needs to run the body-measurement model in the browser, offline.
 Spec: [specs/s9-on-device/spec.md](../../specs/s9-on-device/spec.md) (approved 8 Dec 2026). Decisions D-050, D-055, D-056.
 
-**Status (9 Dec 2026):** stage 2 done: `src/geometry.js` computes the 25 outline features, bit-identical
-profiles and features within 1e-6 of Python (test/geometry.test.js).  `model_cases.json` (expected model outputs) needs Ryan's run of notebook 09 cell 4b.  stage 1 (photo steps) done and checked byte for byte against Python. Stage 2 (the 25
-outline features) and stage 3 (`measure()`, formulas, output) are being built here; until then the app uses
-the `server` backend behind the same `measure()` call.
+**Status (10 Dec 2026):** stages 1–3 done. Photo steps byte-identical to Python; the 25 outline features within
+1e-6; given the same network output, `measure()` makes the same `anthro-output/1` document as Python's
+`predict` (every value, flag, warning and refusal, test/predict.test.js). Stage 4 (real photos end to end, and
+timing on the test phone) needs Ryan's run.
+
+**Copying into Stitch Connect (D-057):** copy `src/` (and `README.md`) into the app's `src/lib/anthro/`. Code
+only: the `.onnx` files and `model_config.json` are never committed to either repository. Keep a line
+`copied from Anthropometry/Anthropometry_Accademic_Model web/anthro-device @ <commit>` at the top of the
+copied README, and copy again whenever this folder changes.
 
 ## 1. Model files (from Ryan, not in Git)
 
@@ -86,7 +91,41 @@ with a note.
 | `cropPadResize(mask, h, w, imgH, imgW)` | `preprocess.crop_pad_resize` | the network's image channels |
 | `resizeBilinear(...)` | Pillow `resize(BILINEAR)` | exact port (fixed point, horizontal then vertical) |
 
-## 5. Test images with expected results
+## 5. Measuring (stage 3, done)
+
+`src/predict.js` and `src/index.js`. One call; the app never knows which backend answered:
+
+```js
+import { loadPackage, createMeasure, Refused } from './lib/anthro/index.js';
+import * as ort from 'onnxruntime-web';
+
+const pkg = await loadPackage({ baseUrl: '/models/anthro/', ort });   // fetch, sha256-check, open both models
+const measure = createMeasure({ kind: 'device', pkg });               // or {kind: 'server', url, apiKey}
+try {
+  const doc = await measure(frontBlob, sideBlob,
+    { sex: 'female', heightCm: 168, weightKg: 62, ageRange: '25-34', heightKind: 'measured' },
+    { front: { pitch, roll }, side: { pitch, roll } });               // tilt is optional
+  // doc: anthro-output/1 (schema, person, retake {flag, reasons}, warnings, measurements, inputs)
+} catch (e) {
+  if (e instanceof Refused) showReasons(e.reasons);                   // same sentences as the server
+  else throw e;
+}
+```
+
+| Piece | Python original | What |
+| --- | --- | --- |
+| `loadPackage` | export_onnx | MANIFEST.json, then each file checked against its sha256 before use |
+| `measureOnDevice` | `predict_photos` | decode (upright, short side 1024 px), segmenter, photo steps, model |
+| `makePerson` | `predict._person` | person checks (adults only), typical weight when none given, BMI warning |
+| `modelInputs` | `predict.model_inputs` | silhouette check, image channels, numbers, 25 features, retake reasons |
+| `roughEstimates` | `geometry_rough.estimate` | under-bust, high hip, knee from the outline |
+| `predictFromCanvases` | `predict.predict` | suppliers (input, photo model, ANSUR incl. Black-fitted, mix, outline), routing, range and order checks, height checks, the document |
+| `measureOnServer` | `serve.py` `/v1/measure` | the same form fields; `X-API-Key` (keep the key out of Git) |
+
+After `loadPackage`, the device backend makes no network request (tested). `created_at` and `model_version`
+(`r4 (anthro …, on device)`) are the only fields that differ from the server's document.
+
+## 6. Test images with expected results
 
 `test/golden/` (drawn people, no real photos; regenerate with `python scripts/make_golden_s9.py`):
 
@@ -100,10 +139,15 @@ with a note.
 - `model_cases.json` (from notebook 09, cell 4b, real r4 model): for 3 front/side pairs, the 25 features `g`,
   the number channels, `z` and the 14 values in cm from PyTorch and from `bodym_r4.fp16.onnx`.
 
+- `predict_cases.json` (stage 3): a small model trained on **fake** data (its `model_config.json`, safe to
+  commit), the network output `z` and Python's full document for 9 people: weight given or not, stated
+  height, BMI ≥ 35, a front with a hole, and four refusals (child age range, height and weight out of range,
+  unknown sex, unknown age range). Regenerate with `python scripts/make_golden_s9.py --stage3`.
+
 Run: `node --test` in this folder (Node 22). With the real config, `ANTHRO_MODEL_CONFIG=path/to/model_config.json
 node --test` also checks `g` against `model_cases.json` (skipped otherwise).
 
-## 6. Licence
+## 7. Licence
 
 The model is trained on BodyM (CC BY-NC 4.0): **non-commercial use only**, with attribution in the About
 screen. Model files are never committed to Git.
